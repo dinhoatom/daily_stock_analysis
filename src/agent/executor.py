@@ -1291,6 +1291,8 @@ class AgentExecutor:
                     parts.append(f"Report type: {context['report_type']}")
             if report_language == "en":
                 parts.append("Output language: English (keep every JSON key unchanged and write all human-readable values in English)")
+            elif report_language == "pt":
+                parts.append("Idioma de saída: português do Brasil (mantenha todas as chaves JSON inalteradas; todos os textos para o usuário em português)")
             elif report_language == "ko":
                 parts.append("출력 언어: 한국어 (모든 JSON 키는 그대로 유지하고, 사용자 노출 텍스트 값은 한국어로 작성)")
             else:

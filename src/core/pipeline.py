@@ -634,7 +634,7 @@ class StockAnalysisPipeline:
             )
 
             # 断点续传检查：如果最新可复用交易日的数据已存在，则跳过
-            if get_market_for_stock(code) == "au":
+            if get_market_for_stock(code) in {"au", "br"}:
                 # Never reuse legacy ASX bars fetched under a China/US identity.
                 cached_rows = self.db.get_latest_data(code, days=60)
                 if any(getattr(row, "data_source", None) != "YfinanceFetcher" for row in cached_rows):
@@ -1565,7 +1565,7 @@ class StockAnalysisPipeline:
                         enhanced['volume_change_ratio'] = round(latest_volume / yv, 2)
 
         # ETF/index flag for analyzer prompt (Fixes #274)
-        if get_market_for_stock(context.get('code', '')) == 'au':
+        if get_market_for_stock(context.get("code", "")) in {"au", "br"}:
             # ASX identity comes from provider metadata, not name/ticker guesses.
             quote_type = str(getattr(realtime_quote, 'quote_type', '') or '').upper()
             enhanced['is_index_etf'] = quote_type in {'ETF', 'INDEX'}
@@ -2069,7 +2069,7 @@ class StockAnalysisPipeline:
                 initial_context["analysis_context_pack_summary"] = analysis_context_pack_summary
 
             # 运行 Agent
-            if report_language in ("en", "ko"):
+            if report_language in ("en", "ko", "pt"):
                 message = f"Analyze stock {code} ({stock_name}) and return the full decision dashboard JSON."
             else:
                 message = f"请分析股票 {code} ({stock_name})，并生成决策仪表盘报告。"
@@ -2520,7 +2520,7 @@ class StockAnalysisPipeline:
             market = "cn"
         else:
             market = get_market_for_stock(normalize_stock_code(code))
-        if market not in {"jp", "kr", "tw", "au"}:
+        if market not in {"jp", "kr", "tw", "au", "br"}:
             return context
 
         try:
@@ -2924,6 +2924,7 @@ class StockAnalysisPipeline:
                 result.error_message = (
                     "Agent failed to generate a valid decision dashboard" if report_language == "en"
                     else "에이전트가 유효한 결정 대시보드를 생성하지 못했습니다" if report_language == "ko"
+                    else "O agente não conseguiu gerar um painel de decisão válido" if report_language == "pt"
                     else "Agent 未能生成有效的决策仪表盘"
                 )
 
@@ -3159,6 +3160,8 @@ class StockAnalysisPipeline:
                 return f"Trend view: {trend}; action advice: {advice}."
             if report_language == "ko":
                 return f"추세 결론: {trend}; 대응 전략: {advice}."
+            if report_language == "pt":
+                return f"Tendência: {trend}; recomendação: {advice}."
             return f"趋势结论：{trend}；操作建议：{advice}。"
         return ""
 
@@ -3200,6 +3203,7 @@ class StockAnalysisPipeline:
             ) or (
                 "Analysis pending" if report_language == "en"
                 else "분석 보완 예정" if report_language == "ko"
+                else "Análise pendente" if report_language == "pt"
                 else "分析待补充"
             )
 
@@ -4487,16 +4491,16 @@ class StockAnalysisPipeline:
             if not success:
                 logger.warning(f"[{code}] Data fetch failed: {error}")
                 # ASX is fail-closed: no invented neutral rating after data failure.
-                if get_market_for_stock(code) == "au":
+                if get_market_for_stock(code) in {"au", "br"}:
                     return None
                 # 即使获取失败，也尝试用已有数据分析
             else:
                 self._emit_progress(16, f"{code}：行情数据准备完成")
             
-            if get_market_for_stock(code) == "au":
+            if get_market_for_stock(code) in {"au", "br"}:
                 cached_rows = self.db.get_latest_data(code, days=60)
                 if not cached_rows or any(getattr(row, "data_source", None) != "YfinanceFetcher" for row in cached_rows):
-                    logger.error("[%s] ASX history missing or contains untrusted legacy providers; refusing analysis", code)
+                    logger.error("[%s] history missing or contains untrusted legacy providers (AU/BR Yahoo-only); refusing analysis", code)
                     return None
 
             # Step 2: AI 分析

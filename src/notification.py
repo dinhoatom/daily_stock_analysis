@@ -1633,6 +1633,13 @@ class NotificationService(
                 return en
             if report_language == "ko":
                 return ko
+            if report_language == "pt":
+                return {
+            "Analysis Date": "Data da Análise", "Report Time": "Horário do Relatório",
+            "Rationale": "Justificativa", "Risk Warning": "Alerta de Risco",
+            "Technicals": "Análise Técnica", "Moving Averages": "Médias Móveis",
+            "Volume": "Volume", "News Flow": "Notícias",
+        }.get(en, en)
             return zh
 
         reason_label = _nlabel("Rationale", "操作理由", "판단 근거")
@@ -2534,6 +2541,7 @@ class NotificationService(
 
     _CURRENCY_SUFFIX = {
         "AUD": "澳元",
+        "BRL": "雷亚尔",
         "NZD": "新西兰元",
         "USD": "美元",
         "HKD": "港元",

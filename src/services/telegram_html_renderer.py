@@ -107,6 +107,37 @@ def _ui(lang: str) -> Dict[str, str]:
             "col_chg": "Chg",
             "col_amt": "Vol",
         }
+    if lang == "pt":
+        return {
+            "leading": "Em alta ",
+            "lagging": "Em baixa ",
+            "score": "Nota",
+            "risk_alerts": "Alertas de Risco",
+            "battle_levels": "Níveis de Execução",
+            "suggested_pos": "Posição",
+            "entry": "Entrada",
+            "risk_ctrl": "Risco",
+            "no_pos": "Sem posição",
+            "has_pos": "Posicionado",
+            "checklist": "Checklist",
+            "attribution": "Atribuição do Sinal",
+            "bull": "Alta",
+            "bear": "Baixa",
+            "passed": "Itens Aprovados",
+            "market_tech": "Mercado e Técnica",
+            "financials": "Finanças e Proventos",
+            "catalysts": "Catalisadores",
+            "boards": "Setores",
+            "sources": "Fontes",
+            "buy": "Comprar",
+            "hold": "Observar",
+            "sell": "Vender",
+            "horizon": "Prazo",
+            "col_index": "Índice",
+            "col_close": "Fech.",
+            "col_chg": "Var.",
+            "col_amt": "Vol.",
+        }
     if lang == "ko":
         return {
             "leading": "강세 ",

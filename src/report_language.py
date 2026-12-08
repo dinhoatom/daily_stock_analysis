@@ -10,7 +10,7 @@ from typing import Any, Dict, Optional
 from src.agent.protocols import normalize_strategy_signal, strategy_signal_score
 from src.schemas.decision_scale import signal_key_for_score
 
-SUPPORTED_REPORT_LANGUAGES = ("zh", "en", "ko")
+SUPPORTED_REPORT_LANGUAGES = ("zh", "en", "ko", "pt")
 
 _REPORT_LANGUAGE_ALIASES = {
     "zh-cn": "zh",
@@ -30,6 +30,12 @@ _REPORT_LANGUAGE_ALIASES = {
     "kr": "ko",
     "ko-kr": "ko",
     "ko_kr": "ko",
+    "portuguese": "pt",
+    "pt-br": "pt",
+    "pt_br": "pt",
+    "pt-pt": "pt",
+    "pt_pt": "pt",
+    "br": "pt",
 }
 
 _OPERATION_ADVICE_CANONICAL_MAP = {
@@ -68,13 +74,13 @@ _OPERATION_ADVICE_CANONICAL_MAP = {
 }
 
 _OPERATION_ADVICE_TRANSLATIONS = {
-    "strong_buy": {"zh": "强烈买入", "en": "Strong Buy", "ko": "적극 매수"},
-    "buy": {"zh": "买入", "en": "Buy", "ko": "매수"},
-    "hold": {"zh": "持有", "en": "Hold", "ko": "보유"},
-    "watch": {"zh": "观望", "en": "Watch", "ko": "관망"},
-    "reduce": {"zh": "减仓", "en": "Reduce", "ko": "비중축소"},
-    "sell": {"zh": "卖出", "en": "Sell", "ko": "매도"},
-    "strong_sell": {"zh": "强烈卖出", "en": "Strong Sell", "ko": "적극 매도"},
+    "strong_buy": {"zh": "强烈买入", "en": "Strong Buy", "ko": "적극 매수", "pt": "Compra Forte"},
+    "buy": {"zh": "买入", "en": "Buy", "ko": "매수", "pt": "Comprar"},
+    "hold": {"zh": "持有", "en": "Hold", "ko": "보유", "pt": "Manter"},
+    "watch": {"zh": "观望", "en": "Watch", "ko": "관망", "pt": "Observar"},
+    "reduce": {"zh": "减仓", "en": "Reduce", "ko": "비중축소", "pt": "Reduzir"},
+    "sell": {"zh": "卖出", "en": "Sell", "ko": "매도", "pt": "Vender"},
+    "strong_sell": {"zh": "强烈卖出", "en": "Strong Sell", "ko": "적극 매도", "pt": "Venda Forte"},
 }
 
 _TREND_PREDICTION_CANONICAL_MAP = {
@@ -109,11 +115,11 @@ _TREND_PREDICTION_CANONICAL_MAP = {
 }
 
 _TREND_PREDICTION_TRANSLATIONS = {
-    "strong_bullish": {"zh": "强烈看多", "en": "Strong Bullish", "ko": "강한 상승"},
-    "bullish": {"zh": "看多", "en": "Bullish", "ko": "상승"},
-    "sideways": {"zh": "震荡", "en": "Sideways", "ko": "횡보"},
-    "bearish": {"zh": "看空", "en": "Bearish", "ko": "하락"},
-    "strong_bearish": {"zh": "强烈看空", "en": "Strong Bearish", "ko": "강한 하락"},
+    "strong_bullish": {"zh": "强烈看多", "en": "Strong Bullish", "ko": "강한 상승", "pt": "Alta Forte"},
+    "bullish": {"zh": "看多", "en": "Bullish", "ko": "상승", "pt": "Alta"},
+    "sideways": {"zh": "震荡", "en": "Sideways", "ko": "횡보", "pt": "Lateral"},
+    "bearish": {"zh": "看空", "en": "Bearish", "ko": "하락", "pt": "Baixa"},
+    "strong_bearish": {"zh": "强烈看空", "en": "Strong Bearish", "ko": "강한 하락", "pt": "Baixa Forte"},
 }
 
 _CONFIDENCE_LEVEL_CANONICAL_MAP = {
@@ -130,9 +136,9 @@ _CONFIDENCE_LEVEL_CANONICAL_MAP = {
 }
 
 _CONFIDENCE_LEVEL_TRANSLATIONS = {
-    "high": {"zh": "高", "en": "High", "ko": "높음"},
-    "medium": {"zh": "中", "en": "Medium", "ko": "보통"},
-    "low": {"zh": "低", "en": "Low", "ko": "낮음"},
+    "high": {"zh": "高", "en": "High", "ko": "높음", "pt": "Alta"},
+    "medium": {"zh": "中", "en": "Medium", "ko": "보통", "pt": "Média"},
+    "low": {"zh": "低", "en": "Low", "ko": "낮음", "pt": "Baixa"},
 }
 
 _STRATEGY_SIGNAL_CANONICAL_MAP = {
@@ -151,11 +157,11 @@ _STRATEGY_SIGNAL_CANONICAL_MAP = {
 }
 
 _STRATEGY_SIGNAL_TRANSLATIONS = {
-    "strong_buy": {"zh": "强烈买入", "en": "Strong Buy", "ko": "적극 매수"},
-    "buy": {"zh": "买入", "en": "Buy", "ko": "매수"},
-    "hold": {"zh": "持有", "en": "Hold", "ko": "보유"},
-    "sell": {"zh": "卖出", "en": "Sell", "ko": "매도"},
-    "strong_sell": {"zh": "强烈卖出", "en": "Strong Sell", "ko": "적극 매도"},
+    "strong_buy": {"zh": "强烈买入", "en": "Strong Buy", "ko": "적극 매수", "pt": "Compra Forte"},
+    "buy": {"zh": "买入", "en": "Buy", "ko": "매수", "pt": "Comprar"},
+    "hold": {"zh": "持有", "en": "Hold", "ko": "보유", "pt": "Manter"},
+    "sell": {"zh": "卖出", "en": "Sell", "ko": "매도", "pt": "Vender"},
+    "strong_sell": {"zh": "强烈卖出", "en": "Strong Sell", "ko": "적극 매도", "pt": "Venda Forte"},
 }
 
 _CONSENSUS_LEVEL_CANONICAL_MAP = {
@@ -172,10 +178,10 @@ _CONSENSUS_LEVEL_CANONICAL_MAP = {
 }
 
 _CONSENSUS_LEVEL_TRANSLATIONS = {
-    "high": {"zh": "高", "en": "High", "ko": "높음"},
-    "medium": {"zh": "中", "en": "Medium", "ko": "보통"},
-    "low": {"zh": "低", "en": "Low", "ko": "낮음"},
-    "insufficient": {"zh": "证据不足", "en": "Insufficient", "ko": "증거 부족"},
+    "high": {"zh": "高", "en": "High", "ko": "높음", "pt": "Alta"},
+    "medium": {"zh": "中", "en": "Medium", "ko": "보통", "pt": "Média"},
+    "low": {"zh": "低", "en": "Low", "ko": "낮음", "pt": "Baixa"},
+    "insufficient": {"zh": "证据不足", "en": "Insufficient", "ko": "증거 부족", "pt": "Insuficiente"},
 }
 
 _CONFLICT_SEVERITY_CANONICAL_MAP = {
@@ -190,10 +196,10 @@ _CONFLICT_SEVERITY_CANONICAL_MAP = {
 }
 
 _CONFLICT_SEVERITY_TRANSLATIONS = {
-    "none": {"zh": "无", "en": "None", "ko": "없음"},
-    "low": {"zh": "低", "en": "Low", "ko": "낮음"},
-    "medium": {"zh": "中", "en": "Medium", "ko": "보통"},
-    "high": {"zh": "高", "en": "High", "ko": "높음"},
+    "none": {"zh": "无", "en": "None", "ko": "없음", "pt": "Nenhum"},
+    "low": {"zh": "低", "en": "Low", "ko": "낮음", "pt": "Baixa"},
+    "medium": {"zh": "中", "en": "Medium", "ko": "보통", "pt": "Média"},
+    "high": {"zh": "高", "en": "High", "ko": "높음", "pt": "Alta"},
 }
 
 _STRATEGY_SKILL_CANONICAL_MAP = {
@@ -260,26 +266,26 @@ _STRATEGY_SKILL_CANONICAL_MAP = {
 }
 
 _STRATEGY_SKILL_TRANSLATIONS = {
-    "bull_trend": {"zh": "默认多头趋势", "en": "Bull Trend", "ko": "기본 상승 추세"},
-    "hot_theme": {"zh": "热点题材", "en": "Hot Theme", "ko": "핫 테마"},
-    "volume_breakout": {"zh": "放量突破", "en": "Volume Breakout", "ko": "거래량 돌파"},
-    "ma_golden_cross": {"zh": "均线金叉", "en": "MA Golden Cross", "ko": "이평선 골든크로스"},
-    "growth_quality": {"zh": "成长质量", "en": "Growth Quality", "ko": "성장 품질"},
-    "bottom_volume": {"zh": "底部放量", "en": "Bottom Volume", "ko": "저점 거래량"},
-    "box_oscillation": {"zh": "箱体震荡", "en": "Box Oscillation", "ko": "박스권 등락"},
-    "chan_theory": {"zh": "缠论结构", "en": "Chan Theory", "ko": "찬 이론 구조"},
-    "dragon_head": {"zh": "龙头战法", "en": "Dragon Head", "ko": "대장주 전략"},
-    "emotion_cycle": {"zh": "情绪周期", "en": "Emotion Cycle", "ko": "심리 사이클"},
-    "event_driven": {"zh": "事件驱动", "en": "Event Driven", "ko": "이벤트 드리븐"},
-    "expectation_repricing": {"zh": "预期重估", "en": "Expectation Repricing", "ko": "기대 재평가"},
-    "one_yang_three_yin": {"zh": "一阳三阴", "en": "One Yang Three Yin", "ko": "일양삼음"},
-    "shrink_pullback": {"zh": "缩量回踩", "en": "Shrink Pullback", "ko": "거래량 축소 눌림"},
-    "wave_theory": {"zh": "波浪理论", "en": "Wave Theory", "ko": "파동 이론"},
-    "bollinger_squeeze": {"zh": "布林带收口突破", "en": "Bollinger Squeeze", "ko": "볼린저 스퀴즈 돌파"},
-    "rsi_mean_reversion": {"zh": "RSI/KDJ 均值回归", "en": "RSI/KDJ Mean Reversion", "ko": "RSI/KDJ 평균 회귀"},
-    "turtle_donchian": {"zh": "海龟唐奇安趋势", "en": "Turtle Donchian Trend", "ko": "터틀 돈치안 추세"},
-    "momentum_quality": {"zh": "动量低波复合因子", "en": "Momentum Low-Vol Quality", "ko": "모멘텀 저변동 복합 팩터"},
-    "vcp_breakout": {"zh": "VCP 波动收敛突破", "en": "VCP Volatility Contraction", "ko": "VCP 변동성 수축 돌파"},
+    "bull_trend": {"zh": "默认多头趋势", "en": "Bull Trend", "ko": "기본 상승 추세", "pt": "Tendência de Alta"},
+    "hot_theme": {"zh": "热点题材", "en": "Hot Theme", "ko": "핫 테마", "pt": "Tema em Alta"},
+    "volume_breakout": {"zh": "放量突破", "en": "Volume Breakout", "ko": "거래량 돌파", "pt": "Rompimento com Volume"},
+    "ma_golden_cross": {"zh": "均线金叉", "en": "MA Golden Cross", "ko": "이평선 골든크로스", "pt": "Cruzamento Dourado de Médias"},
+    "growth_quality": {"zh": "成长质量", "en": "Growth Quality", "ko": "성장 품질", "pt": "Qualidade de Crescimento"},
+    "bottom_volume": {"zh": "底部放量", "en": "Bottom Volume", "ko": "저점 거래량", "pt": "Volume no Fundo"},
+    "box_oscillation": {"zh": "箱体震荡", "en": "Box Oscillation", "ko": "박스권 등락", "pt": "Oscilação em Caixa"},
+    "chan_theory": {"zh": "缠论结构", "en": "Chan Theory", "ko": "찬 이론 구조", "pt": "Teoria Chan"},
+    "dragon_head": {"zh": "龙头战法", "en": "Dragon Head", "ko": "대장주 전략", "pt": "Ação Líder do Setor"},
+    "emotion_cycle": {"zh": "情绪周期", "en": "Emotion Cycle", "ko": "심리 사이클", "pt": "Ciclo de Sentimento"},
+    "event_driven": {"zh": "事件驱动", "en": "Event Driven", "ko": "이벤트 드리븐", "pt": "Orientado a Eventos"},
+    "expectation_repricing": {"zh": "预期重估", "en": "Expectation Repricing", "ko": "기대 재평가", "pt": "Reprecificação de Expectativas"},
+    "one_yang_three_yin": {"zh": "一阳三阴", "en": "One Yang Three Yin", "ko": "일양삼음", "pt": "Um Candle de Alta, Três de Baixa"},
+    "shrink_pullback": {"zh": "缩量回踩", "en": "Shrink Pullback", "ko": "거래량 축소 눌림", "pt": "Recuo com Volume Baixo"},
+    "wave_theory": {"zh": "波浪理论", "en": "Wave Theory", "ko": "파동 이론", "pt": "Teoria das Ondas"},
+    "bollinger_squeeze": {"zh": "布林带收口突破", "en": "Bollinger Squeeze", "ko": "볼린저 스퀴즈 돌파", "pt": "Compressão de Bollinger"},
+    "rsi_mean_reversion": {"zh": "RSI/KDJ 均值回归", "en": "RSI/KDJ Mean Reversion", "ko": "RSI/KDJ 평균 회귀", "pt": "Reversão à Média RSI/KDJ"},
+    "turtle_donchian": {"zh": "海龟唐奇安趋势", "en": "Turtle Donchian Trend", "ko": "터틀 돈치안 추세", "pt": "Tendência Turtle/Donchian"},
+    "momentum_quality": {"zh": "动量低波复合因子", "en": "Momentum Low-Vol Quality", "ko": "모멘텀 저변동 복합 팩터", "pt": "Momentum com Baixa Volatilidade"},
+    "vcp_breakout": {"zh": "VCP 波动收敛突破", "en": "VCP Volatility Contraction", "ko": "VCP 변동성 수축 돌파", "pt": "VCP Contração de Volatilidade"},
 }
 
 _CHIP_HEALTH_CANONICAL_MAP = {
@@ -295,9 +301,9 @@ _CHIP_HEALTH_CANONICAL_MAP = {
 }
 
 _CHIP_HEALTH_TRANSLATIONS = {
-    "healthy": {"zh": "健康", "en": "Healthy", "ko": "양호"},
-    "average": {"zh": "一般", "en": "Average", "ko": "보통"},
-    "caution": {"zh": "警惕", "en": "Caution", "ko": "주의"},
+    "healthy": {"zh": "健康", "en": "Healthy", "ko": "양호", "pt": "Saudável"},
+    "average": {"zh": "一般", "en": "Average", "ko": "보통", "pt": "Médio"},
+    "caution": {"zh": "警惕", "en": "Caution", "ko": "주의", "pt": "Cautela"},
 }
 
 _BIAS_STATUS_CANONICAL_MAP = {
@@ -315,9 +321,9 @@ _BIAS_STATUS_CANONICAL_MAP = {
 }
 
 _BIAS_STATUS_TRANSLATIONS = {
-    "safe": {"zh": "安全", "en": "Safe", "ko": "안전"},
-    "caution": {"zh": "警戒", "en": "Caution", "ko": "경계"},
-    "danger": {"zh": "危险", "en": "Danger", "ko": "위험"},
+    "safe": {"zh": "安全", "en": "Safe", "ko": "안전", "pt": "Seguro"},
+    "caution": {"zh": "警戒", "en": "Caution", "ko": "경계", "pt": "Cautela"},
+    "danger": {"zh": "危险", "en": "Danger", "ko": "위험", "pt": "Perigo"},
 }
 
 _VOLUME_STATUS_CANONICAL_MAP = {
@@ -334,11 +340,11 @@ _VOLUME_STATUS_CANONICAL_MAP = {
 }
 
 _VOLUME_STATUS_TRANSLATIONS = {
-    "heavy_volume_up": {"zh": "放量上涨", "en": "Heavy Volume Up", "ko": "거래량 증가 상승"},
-    "heavy_volume_down": {"zh": "放量下跌", "en": "Heavy Volume Down", "ko": "거래량 증가 하락"},
-    "shrink_volume_up": {"zh": "缩量上涨", "en": "Light Volume Up", "ko": "거래량 감소 상승"},
-    "shrink_volume_pullback": {"zh": "缩量回调", "en": "Light Volume Pullback", "ko": "거래량 감소 조정"},
-    "normal_volume": {"zh": "量能正常", "en": "Normal Volume", "ko": "거래량 보통"},
+    "heavy_volume_up": {"zh": "放量上涨", "en": "Heavy Volume Up", "ko": "거래량 증가 상승", "pt": "Alta com Volume Forte"},
+    "heavy_volume_down": {"zh": "放量下跌", "en": "Heavy Volume Down", "ko": "거래량 증가 하락", "pt": "Queda com Volume Forte"},
+    "shrink_volume_up": {"zh": "缩量上涨", "en": "Light Volume Up", "ko": "거래량 감소 상승", "pt": "Alta com Volume Fraco"},
+    "shrink_volume_pullback": {"zh": "缩量回调", "en": "Light Volume Pullback", "ko": "거래량 감소 조정", "pt": "Recuo com Volume Fraco"},
+    "normal_volume": {"zh": "量能正常", "en": "Normal Volume", "ko": "거래량 보통", "pt": "Volume Normal"},
 }
 
 _TECH_VOLUME_KO_TRANSLATIONS = {
@@ -351,24 +357,28 @@ _PLACEHOLDER_BY_LANGUAGE = {
     "zh": "待补充",
     "en": "TBD",
     "ko": "미정",
+    "pt": "A definir",
 }
 
 _UNKNOWN_BY_LANGUAGE = {
     "zh": "未知",
     "en": "Unknown",
     "ko": "알 수 없음",
+    "pt": "Desconhecido",
 }
 
 _NO_DATA_BY_LANGUAGE = {
     "zh": "数据缺失",
     "en": "Data unavailable",
     "ko": "데이터 없음",
+    "pt": "Sem dados",
 }
 
 _CHIP_UNAVAILABLE_BY_LANGUAGE = {
     "zh": "筹码分布未启用或数据源暂不可用，未纳入筹码判断。",
     "en": "Chip distribution is disabled or temporarily unavailable; chip signals were not used.",
     "ko": "매물대가 비활성화되었거나 데이터 소스를 일시적으로 사용할 수 없어 매물대 신호를 반영하지 않았습니다.",
+    "pt": "A distribuição de custo está desativada ou a fonte de dados está temporariamente indisponível; o sinal de distribuição de custo não foi considerado.",
 }
 
 _CHIP_PLACEHOLDER_EXACT = {
@@ -410,6 +420,7 @@ _GENERIC_STOCK_NAME_BY_LANGUAGE = {
     "zh": "待确认股票",
     "en": "Unnamed Stock",
     "ko": "미확인 종목",
+    "pt": "Ativo não identificado",
 }
 
 _REPORT_LABELS: Dict[str, Dict[str, str]] = {
@@ -836,6 +847,147 @@ _REPORT_LABELS: Dict[str, Dict[str, str]] = {
         "strategy_opposing_skills_label": "반대 전략",
         "strategy_invalid_opinions_label": "추가로 {count}개 전략이 유효한 신호를 생성하지 못했습니다",
     },
+    "pt": {
+        "checklist_pass_label": "Aprovado",
+        "checklist_missing_label": "Ausente",
+        "checklist_warn_label": "Atenção",
+        "metric_value_label": "Valor",
+        "level_price_label": "Preço e Justificativa",
+        "level_label": "Nível",
+        "dashboard_title": "Painel de Decisão",
+        "brief_title": "Resumo de Decisão",
+        "analyzed_prefix": "Analisadas",
+        "stock_unit": "ações",
+        "stock_unit_compact": "ações",
+        "buy_label": "Comprar",
+        "watch_label": "Observar",
+        "sell_label": "Vender",
+        "summary_heading": "Resumo",
+        "info_heading": "Destaques",
+        "sentiment_summary_label": "Sentimento",
+        "earnings_outlook_label": "Perspectiva de Resultados",
+        "risk_alerts_label": "Alertas de Risco",
+        "positive_catalysts_label": "Catalisadores Positivos",
+        "latest_news_label": "Últimas Notícias",
+        "core_conclusion_heading": "Conclusão Principal",
+        "one_sentence_label": "Decisão em uma Frase",
+        "time_sensitivity_label": "Prazo",
+        "default_time_sensitivity": "Esta semana",
+        "position_status_label": "Posição",
+        "action_advice_label": "Ação",
+        "no_position_label": "Sem Posição",
+        "has_position_label": "Posicionado",
+        "continue_holding": "Manter posição",
+        "market_snapshot_heading": "Panorama de Mercado",
+        "close_label": "Fechamento",
+        "prev_close_label": "Fech. Anterior",
+        "open_label": "Abertura",
+        "high_label": "Máxima",
+        "low_label": "Mínima",
+        "change_pct_label": "Variação %",
+        "change_amount_label": "Variação",
+        "amplitude_label": "Amplitude",
+        "volume_label": "Volume",
+        "amount_label": "Volume Financeiro",
+        "current_price_label": "Preço",
+        "volume_ratio_label": "Volume Relativo",
+        "turnover_rate_label": "Giro",
+        "source_label": "Fonte",
+        "data_sources_label": "Fontes de Dados",
+        "data_perspective_heading": "Visão dos Dados",
+        "ma_alignment_label": "Alinhamento das Médias",
+        "bullish_alignment_label": "Alinhamento de Alta",
+        "yes_label": "Sim",
+        "no_label": "Não",
+        "none_label": "Nenhum",
+        "trend_strength_label": "Força da Tendência",
+        "price_metrics_label": "Métricas de Preço",
+        "ma5_label": "MM5",
+        "ma10_label": "MM10",
+        "ma20_label": "MM20",
+        "bias_ma5_label": "Desvio (MM5)",
+        "support_level_label": "Suporte",
+        "resistance_level_label": "Resistência",
+        "chip_label": "Distribuição de Custo",
+        "phase_decision_heading": "Proteção por Fase do Pregão",
+        "action_window_label": "Janela de Ação",
+        "immediate_action_label": "Ação Atual",
+        "watch_conditions_label": "Condições a Observar",
+        "next_check_time_label": "Próxima Verificação",
+        "confidence_reason_label": "Motivo da Confiança",
+        "data_limitations_label": "Limitações dos Dados",
+        "battle_plan_heading": "Plano de Operação",
+        "ideal_buy_label": "Entrada Ideal",
+        "secondary_buy_label": "Entrada Secundária",
+        "stop_loss_label": "Stop Loss",
+        "take_profit_label": "Alvo",
+        "suggested_position_label": "Tamanho da Posição",
+        "entry_plan_label": "Plano de Entrada",
+        "risk_control_label": "Controle de Risco",
+        "checklist_heading": "Checklist",
+        "failed_checks_heading": "Itens Reprovados",
+        "history_compare_heading": "Comparação com Sinais Anteriores",
+        "time_label": "Horário",
+        "score_label": "Nota",
+        "advice_label": "Recomendação",
+        "trend_label": "Tendência",
+        "generated_at_label": "Gerado em",
+        "report_time_label": "Gerado",
+        "no_results": "Nenhum resultado de análise",
+        "report_title": "Relatório de Análise de Ações",
+        "avg_score_label": "Nota Média",
+        "action_points_heading": "Níveis de Ação",
+        "position_advice_heading": "Recomendação de Posição",
+        "analysis_model_label": "Modelo",
+        "not_investment_advice": "Conteúdo gerado por IA, apenas para referência. Não é recomendação de investimento.",
+        "details_report_hint": "Veja o relatório detalhado:",
+        "financial_summary_heading": "Resumo Financeiro",
+        "report_date_label": "Data do Balanço",
+        "revenue_label": "Receita",
+        "net_profit_label": "Lucro Líquido (Controladora)",
+        "operating_cash_flow_label": "Fluxo de Caixa Operacional",
+        "roe_label": "ROE",
+        "revenue_yoy_label": "Receita (anual)",
+        "net_profit_yoy_label": "Lucro Líquido (anual)",
+        "gross_margin_label": "Margem Bruta",
+        "shareholder_return_heading": "Retorno ao Acionista",
+        "ttm_cash_dividend_label": "Proventos por Ação 12M (bruto)",
+        "ttm_event_count_label": "Pagamentos de Proventos 12M",
+        "ttm_dividend_yield_label": "Dividend Yield 12M",
+        "latest_ex_dividend_label": "Última Data Ex",
+        "institutional_flow_heading": "Fluxo Institucional (3 Principais)",
+        "institutional_flow_note": "Positivo = compra líquida, negativo = venda líquida; unidade: ações.",
+        "inst_foreign_label": "Estrangeiro",
+        "inst_trust_label": "Fundos",
+        "inst_dealer_label": "Dealer",
+        "inst_total_label": "Total (3 Principais)",
+        "related_boards_heading": "Setores Relacionados",
+        "industry_boards_heading": "Setores",
+        "concept_boards_heading": "Temas",
+        "board_name_label": "Setor",
+        "board_type_label": "Tipo",
+        "board_status_label": "Status",
+        "board_change_pct_label": "Variação %",
+        "leading_board_label": "Em Alta",
+        "lagging_board_label": "Em Baixa",
+        "signal_attribution_heading": "Atribuição do Sinal",
+        "attribution_weights_label": "Pesos da Atribuição",
+        "technical_indicators_label": "Indicadores Técnicos",
+        "news_sentiment_label": "Sentimento das Notícias",
+        "fundamentals_label": "Fundamentos",
+        "market_conditions_label": "Condições de Mercado",
+        "strongest_bullish_signal_label": "Sinal de Alta Mais Forte",
+        "strongest_bearish_signal_label": "Sinal de Baixa Mais Forte",
+        "strategy_synthesis_heading": "Síntese das Estratégias",
+        "strategy_final_signal_label": "Sinal Final",
+        "strategy_consensus_level_label": "Consenso",
+        "strategy_conflict_label": "Conflito",
+        "strategy_confidence_label": "Confiança",
+        "strategy_summary_label": "Resumo",
+        "strategy_supporting_skills_label": "Estratégias a Favor",
+        "strategy_opposing_skills_label": "Estratégias Contra",
+        "strategy_invalid_opinions_label": "{count} estratégias adicionais não geraram sinais válidos",
+    },
 }
 
 _DECISION_INTENT_NEGATIONS = (
@@ -1163,21 +1315,25 @@ def localize_strategy_conflict_description(conflict_type: Any, language: Optiona
             "zh": "策略方向出现对立：部分策略看多，部分策略看空，综合结论需要降低确定性。",
             "en": "Strategy directions diverge: some strategies are bullish while others are bearish, so conviction should be reduced.",
             "ko": "전략 방향이 엇갈립니다. 일부 전략은 상승을, 일부 전략은 하락을 보며 확신도를 낮춰야 합니다.",
+            "pt": "As estratégias divergem: algumas apontam alta e outras baixa, o que reduz a confiança.",
         },
         "wide_score_dispersion": {
             "zh": "策略信号分数分布较宽，说明多策略对行情结构存在明显分歧。",
             "en": "Strategy signal scores are widely dispersed, indicating meaningful disagreement on market structure.",
             "ko": "전략 신호 점수 분포가 넓어 시장 구조에 대한 전략 간 이견이 큽니다.",
+            "pt": "As notas das estratégias estão muito dispersas, indicando forte divergência sobre a estrutura do mercado.",
         },
         "high_confidence_dissent": {
             "zh": "存在高置信少数派策略与综合信号明显不一致，应保留反方观点。",
             "en": "A high-confidence minority strategy materially disagrees with the final signal and should be kept as a dissenting view.",
             "ko": "높은 확신도의 소수 전략이 종합 신호와 크게 달라 반대 관점으로 보존해야 합니다.",
+            "pt": "Poucas estratégias de alta confiança divergem muito do sinal consolidado e devem ser mantidas como visão contrária.",
         },
         "adjustment_contradiction": {
             "zh": "策略加减分方向相互矛盾，说明不同策略对同一标的的边际评分分歧较大。",
             "en": "Strategy score adjustments contradict each other, showing large disagreement in marginal scoring.",
             "ko": "전략별 점수 조정 방향이 서로 충돌해 동일 종목의 한계 평가 차이가 큽니다.",
+            "pt": "Os ajustes de nota das estratégias vão em direções opostas, gerando grande diferença na avaliação marginal do mesmo ativo.",
         },
     }
     localized = translations.get(key, {})
@@ -1391,6 +1547,12 @@ def localize_strategy_synthesis_summary(strategy_synthesis: Any, language: Optio
         else:
             base = f"Strategy synthesis from {opinion_count} strategies: final signal is {final_signal}, consensus level is {consensus_level}, with no detected conflicts."
         return base
+    if lang == "pt":
+        if conflict_count:
+            base = f"Síntese de {opinion_count} estratégias: sinal final {final_signal}, consenso {consensus_level}, intensidade de conflito {conflict_severity}."
+        else:
+            base = f"Síntese de {opinion_count} estratégias: sinal final {final_signal}, consenso {consensus_level}, sem conflitos detectados."
+        return base
     if lang == "ko":
         if conflict_count:
             base = f"{opinion_count}개 전략의 종합 판단: 종합 신호는 {final_signal}, 공감도는 {consensus_level}, 충돌 강도는 {conflict_severity}입니다."
@@ -1547,6 +1709,17 @@ def get_sentiment_label(score: int, language: Optional[str]) -> str:
         if score >= 20:
             return "Bearish"
         return "Very Bearish"
+
+    if normalized == "pt":
+        if score >= 80:
+            return "Muito Otimista"
+        if score >= 60:
+            return "Otimista"
+        if score >= 40:
+            return "Neutro"
+        if score >= 20:
+            return "Pessimista"
+        return "Muito Pessimista"
 
     if normalized == "ko":
         if score >= 80:

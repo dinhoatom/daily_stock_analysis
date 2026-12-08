@@ -19,7 +19,7 @@ def detect_market(stock_code: Optional[str]) -> str:
     """Detect market from stock code.
 
     Returns:
-        One of 'cn', 'hk', 'us', 'jp', 'kr', 'tw', 'au'; 'cn' as fallback.
+        One of 'cn', 'hk', 'us', 'jp', 'kr', 'tw', 'au', 'br'; 'cn' as fallback.
     """
     if not stock_code:
         return "cn"
@@ -54,6 +54,10 @@ def detect_market(stock_code: Optional[str]) -> str:
 # -- Market-specific role descriptions --
 
 _MARKET_ROLES = {
+    "br": {
+        "zh": "巴西 B3 证券",
+        "en": "Brazilian B3 security",
+    },
     "au": {
         "zh": "澳大利亚 ASX 证券",
         "en": "Australian ASX security",
@@ -85,6 +89,32 @@ _MARKET_ROLES = {
 }
 
 _MARKET_GUIDELINES = {
+    "br": {
+        "zh": (
+            "- 本次分析对象为 **巴西 B3 上市证券**（Yahoo Finance `.SA` 后缀，例如 PETR4.SA、BOVA11.SA）。\n"
+            "- 报价按巴西雷亚尔（BRL）解释；财务报表须保留 financialCurrency（部分公司以 USD 编制），不可强行重标。"
+            "交易日期与时间使用 America/Sao_Paulo（巴西利亚时间）。\n"
+            "- 使用巴西市场语境：B3 无日内涨跌停（极端波动时触发熔断 circuit breaker），T+2 结算，允许日内交易（day trade）；"
+            "代码末位数字区分普通股（3, ON）、优先股（4/5/6, PN）和 Unit/ETF/FII（11），BDR 以 32-35 结尾。"
+            "宏观关注 Selic 利率、IPCA 通胀、美元/雷亚尔汇率和大宗商品（石油、铁矿石）。"
+            "不要套用 A 股涨跌停、T+1、北向资金、龙虎榜或美股交易时段规则。\n"
+            "- 根据可靠元数据区分公司股票与 ETF/FII/BDR，类型未知时明确说明，不得仅凭代码或名称猜测。\n"
+            "- 日历仅近似常规交易时段，不代表收盘集合竞价边界或日线数据已最终完成。"
+        ),
+        "en": (
+            "- This analysis covers a **Brazilian B3-listed security** (Yahoo Finance `.SA` suffix, e.g. PETR4.SA, BOVA11.SA).\n"
+            "- Interpret quoted prices in BRL; preserve financial statement financialCurrency (some issuers report in USD), "
+            "never silently relabel it. Use trading dates/times in America/Sao_Paulo (Brasilia time).\n"
+            "- Use Brazilian-market context: B3 has no daily price limits (market-wide circuit breakers apply), T+2 settlement, "
+            "and day trading is allowed. The ticker's trailing digits distinguish common shares (3, ON), preferred shares "
+            "(4/5/6, PN) and units/ETFs/FIIs (11); BDRs end in 32-35. Relevant macro drivers include the Selic rate, IPCA "
+            "inflation, USD/BRL and commodities (oil, iron ore). Do not apply China A-share price limits, T+1, Northbound "
+            "flows or Dragon Tiger lists, or US session rules.\n"
+            "- Distinguish operating companies from ETFs, FIIs and BDRs using reliable instrument metadata; if the type is "
+            "unknown, say so instead of guessing from the ticker or name.\n"
+            "- The calendar approximates regular trading only, not exact closing-call boundaries or final daily-bar availability."
+        ),
+    },
     "au": {
         "zh": (
             "- 本次分析对象为 **澳大利亚 ASX 上市证券**（Yahoo Finance `.AX` 后缀）。\n"
@@ -189,7 +219,7 @@ def get_market_role(stock_code: Optional[str], lang: str = "zh") -> str:
         Role string like 'A 股投资分析' or 'US stock investment analysis'.
     """
     market = detect_market(stock_code)
-    lang_key = "en" if lang in ("en", "ko") else "zh"
+    lang_key = "en" if lang in ("en", "ko", "pt") else "zh"
     return _MARKET_ROLES.get(market, _MARKET_ROLES["cn"])[lang_key]
 
 
@@ -204,5 +234,5 @@ def get_market_guidelines(stock_code: Optional[str], lang: str = "zh") -> str:
         Multi-line string with market-specific guidelines.
     """
     market = detect_market(stock_code)
-    lang_key = "en" if lang in ("en", "ko") else "zh"
+    lang_key = "en" if lang in ("en", "ko", "pt") else "zh"
     return _MARKET_GUIDELINES.get(market, _MARKET_GUIDELINES["cn"])[lang_key]

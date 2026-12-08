@@ -8,6 +8,7 @@ without introducing import cycles.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Optional
 
@@ -28,6 +29,8 @@ class SuffixMarketSpec:
     digit_lengths: tuple[int, ...]
     alphanumeric: bool = False
     alnum_lengths: tuple[int, ...] = ()
+    # Optional full-match regex for the base (B3: 4 letters + 1-2 digits).
+    base_pattern: Optional[str] = None
 
 
 _SUFFIX_MARKET_SPECS: tuple[SuffixMarketSpec, ...] = (
@@ -37,6 +40,8 @@ _SUFFIX_MARKET_SPECS: tuple[SuffixMarketSpec, ...] = (
     # Taiwan support mirrors the same suffix-only pattern; keep it here so the
     # shared helpers stay complete for all yfinance-only offshore markets.
     SuffixMarketSpec("tw", ("TW", "TWO"), (4, 5, 6)),
+    # Brazil B3: 4 letters + share-class digits (PETR4, ITUB4, BOVA11, AAPL34).
+    SuffixMarketSpec("br", ("SA",), (5, 6), base_pattern=r"[A-Z]{4}[0-9]{1,2}"),
 )
 
 _MARKET_TO_SPEC = {spec.market: spec for spec in _SUFFIX_MARKET_SPECS}
@@ -70,6 +75,8 @@ def base_matches_suffix_spec(base: str, spec: SuffixMarketSpec) -> bool:
     """
     if not base.isascii() or not base.isalnum():
         return False
+    if spec.base_pattern is not None:
+        return re.fullmatch(spec.base_pattern, base) is not None and len(base) in spec.digit_lengths
     if base.isdigit():
         return len(base) in spec.digit_lengths
     if spec.alphanumeric:
@@ -80,7 +87,7 @@ def base_matches_suffix_spec(base: str, spec: SuffixMarketSpec) -> bool:
 
 
 def get_suffix_market(stock_code: str) -> Optional[str]:
-    """Return jp/kr/tw for supported suffix-only Yahoo symbols, else None."""
+    """Return au/jp/kr/tw/br for supported suffix-only Yahoo symbols, else None."""
 
     parts = split_suffix_symbol(stock_code)
     if parts is None:
@@ -113,6 +120,10 @@ def is_kr_suffix_symbol(stock_code: str) -> bool:
 
 def is_tw_suffix_symbol(stock_code: str) -> bool:
     return is_suffix_market_symbol(stock_code, "tw")
+
+
+def is_br_suffix_symbol(stock_code: str) -> bool:
+    return is_suffix_market_symbol(stock_code, "br")
 
 
 def normalize_suffix_market_symbol(stock_code: str) -> Optional[str]:

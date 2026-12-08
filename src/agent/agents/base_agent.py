@@ -199,6 +199,13 @@ class BaseAgent(ABC):
                 f"{enum_en}"
                 "- Write all human-readable string values (e.g. reasoning, alerts, descriptions, summaries) in English.\n"
             )
+        if lang == "pt":
+            return (
+                "\n## Output Language\n"
+                "- Keep every JSON key unchanged.\n"
+                f"{enum_en}"
+                "- Write all human-readable string values (e.g. reasoning, alerts, descriptions, summaries) in Brazilian Portuguese (português do Brasil).\n"
+            )
         if lang == "ko":
             return (
                 "\n## Output Language\n"

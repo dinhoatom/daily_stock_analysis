@@ -102,16 +102,19 @@ _INCOMPLETE_RISK_REVIEW_NOTE = {
     "zh": "风控必审尚未完成，暂缓买入。",
     "en": "The mandatory risk review is incomplete. Defer buying.",
     "ko": "필수 위험 검토가 완료되지 않았습니다. 매수를 보류하세요.",
+    "pt": "A revisão de risco obrigatória não foi concluída. Adie a compra.",
 }
 _APPLIED_RISK_REVIEW_NOTE = {
     "zh": "风控审查已下调操作建议。",
     "en": "Risk review downgraded the recommendation.",
     "ko": "위험 검토 결과에 따라 투자 의견을 하향했습니다.",
+    "pt": "A revisão de risco rebaixou a recomendação.",
 }
 _BUY_BLOCKED_BY_RISK_REVIEW_NOTE = {
     "zh": "风控审查要求暂缓买入。",
     "en": "Defer buying per the risk review.",
     "ko": "위험 검토 결과에 따라 매수를 보류하세요.",
+    "pt": "Adie a compra conforme a revisão de risco.",
 }
 _TIMEOUT_PARTIAL_NOTE = {
     "zh": "多 Agent 超时，以下结论基于已完成阶段自动降级生成。",

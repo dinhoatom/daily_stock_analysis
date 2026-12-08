@@ -112,8 +112,8 @@ def _normalize_code(raw: str) -> Optional[str]:
     # US stocks: 1-5 letters, optionally with . (e.g. BRK.B)
     if re.match(r"^[A-Z]{1,5}(\.[A-Z])?$", s):
         return s
-    # ASX: 1-6 alphanumeric base + .AX (e.g. BHP.AX, A2M.AX)
-    if is_suffix_market_symbol(s, "au"):
+    # ASX (BHP.AX, A2M.AX) and B3 (PETR4.SA, BOVA11.SA) Yahoo suffix symbols
+    if is_suffix_market_symbol(s, "au") or is_suffix_market_symbol(s, "br"):
         return s
     # 尝试去除 SH/SZ 后缀
     for suffix in (".SH", ".SZ", ".SS"):

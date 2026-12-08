@@ -106,7 +106,7 @@ _SNIPER_LABEL_PREFIX_KEYS = ("ideal_buy_label", "secondary_buy_label", "stop_los
 def _build_sniper_label_prefixes() -> Tuple[str, ...]:
     """Collect "<label>：" / "<label>:" prefixes for every report language (zh/en/ko)."""
     labels: List[str] = ["理想买入点", "次优买入点", "止损位", "目标位", "Ideal Entry", "Secondary Entry", "Stop Loss", "Target"]
-    for lang in ("zh", "en", "ko"):
+    for lang in ("zh", "en", "ko", "pt"):
         lang_labels = get_report_labels(lang)
         labels.extend(str(lang_labels.get(key) or "") for key in _SNIPER_LABEL_PREFIX_KEYS)
     unique = [label for label in dict.fromkeys(labels) if label]
@@ -120,7 +120,8 @@ _SNIPER_LABEL_PREFIXES: Tuple[str, ...] = _build_sniper_label_prefixes()
 _POSITION_LABEL_PREFIX_RE = re.compile(
     r"^\s*(?:建议仓位|仓位建议|建议持仓|仓位|"
     r"suggested\s+position(?:\s+size)?|position\s+size|position|"
-    r"권장\s*비중|비중\s*제안|비중)\s*[:：]\s*",
+    r"권장\s*비중|비중\s*제안|비중|"
+    r"tamanho\s+da\s+posi[çc][ãa]o|posi[çc][ãa]o)\s*[:：]\s*",
     re.IGNORECASE,
 )
 

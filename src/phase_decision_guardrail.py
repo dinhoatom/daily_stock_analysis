@@ -67,6 +67,16 @@ _IMMEDIATE_ACTION_MARKERS_ZH = (
 _IMMEDIATE_ACTION_MARKERS_EN = ("buy now", "sell now", "immediate buy", "immediate sell", "add now", "reduce now")
 _NEGATION_PREFIXES_ZH = ("暂不", "不建议", "禁止", "不要", "无需", "避免", "不能", "不可", "不宜", "勿", "不")
 _NEGATION_PREFIXES_EN = ("do not", "don't", "dont", "not", "no", "avoid", "hold off", "without")
+_PT_POSTMARKET_RECAP_PATTERNS = (
+    "após o fechamento de hoje",
+    "após o fechamento",
+    "depois do fechamento",
+    "resumo pós-mercado",
+    "foco amanhã",
+    "foco para amanhã",
+)
+_IMMEDIATE_ACTION_MARKERS_PT = ("comprar agora", "vender agora", "compra imediata", "venda imediata", "aumentar agora", "reduzir agora")
+_NEGATION_PREFIXES_PT = ("não", "nao", "evite", "evitar", "sem", "aguarde", "nunca")
 
 _KO_POSTMARKET_RECAP_PATTERNS = (
     "오늘 장 마감 후",
@@ -86,6 +96,8 @@ def _recap_patterns_for(language: str) -> tuple[str, ...]:
         return _EN_POSTMARKET_RECAP_PATTERNS
     if language == "ko":
         return _KO_POSTMARKET_RECAP_PATTERNS
+    if language == "pt":
+        return _PT_POSTMARKET_RECAP_PATTERNS
     return _ZH_POSTMARKET_RECAP_PATTERNS
 
 
@@ -94,6 +106,8 @@ def _immediate_markers_for(language: str) -> tuple[str, ...]:
         return _IMMEDIATE_ACTION_MARKERS_EN
     if language == "ko":
         return _IMMEDIATE_ACTION_MARKERS_KO
+    if language == "pt":
+        return _IMMEDIATE_ACTION_MARKERS_PT
     return _IMMEDIATE_ACTION_MARKERS_ZH
 
 
@@ -102,7 +116,26 @@ def _negations_for(language: str) -> tuple[str, ...]:
         return _NEGATION_PREFIXES_EN
     if language == "ko":
         return _NEGATION_PREFIXES_KO
+    if language == "pt":
+        return _NEGATION_PREFIXES_PT
     return _NEGATION_PREFIXES_ZH
+
+
+_PT_REASON_BY_EN = {
+    "Core quote, daily-bar, or technical data is degraded; high confidence was capped.":
+        "Dados de cotação, diários ou técnicos estão degradados; a confiança alta foi limitada.",
+    "Current market phase does not support immediate intraday buy/sell action.":
+        "A fase atual do pregão não comporta compra/venda imediata intradiária.",
+    "Intraday output contained post-market recap wording; replaced with phase-safe action wording.":
+        "A saída intradiária usava linguagem de pós-mercado; foi substituída por uma ação adequada à fase.",
+    "post-market recap wording adjusted": "linguagem de pós-mercado ajustada",
+    "non-intraday immediate action adjusted": "ação imediata fora do pregão ajustada",
+    "confidence capped for non-intraday action": "confiança limitada para ação fora do pregão",
+    "confidence capped due to degraded core data": "confiança limitada por dados principais degradados",
+    "Wait for intraday confirmation; do not chase.": "Aguarde confirmação durante o pregão; não persiga o preço.",
+    "This is an intraday phase; use live state, watch conditions, and the next check point rather than post-market recap wording.":
+        "O pregão está em andamento; use o estado atual, as condições a observar e a próxima verificação, sem linguagem de pós-mercado.",
+}
 
 
 def _reason_text(language: str, *, en: str, zh: str, ko: str) -> str:
@@ -110,6 +143,8 @@ def _reason_text(language: str, *, en: str, zh: str, ko: str) -> str:
         return en
     if language == "ko":
         return ko
+    if language == "pt":
+        return _PT_REASON_BY_EN.get(" ".join(en.split()), en)
     return zh
 
 
@@ -261,6 +296,8 @@ def _phase_warning_limitations(summary: Optional[Mapping[str, Any]], *, language
         return [f"market phase warning: {item}" for item in warnings]
     if language == "ko":
         return [f"시장 단계 경고: {item}" for item in warnings]
+    if language == "pt":
+        return [f"alerta de fase do mercado: {item}" for item in warnings]
     return [f"市场阶段提醒：{item}" for item in warnings]
 
 
