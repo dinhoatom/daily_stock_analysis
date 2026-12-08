@@ -3197,7 +3197,7 @@ class SystemConfigServiceTestCase(unittest.TestCase):
         self.assertEqual(agent_arch_schema["validation"]["enum"], ["single", "multi"])
 
         report_language_schema = items["REPORT_LANGUAGE"]["schema"]
-        self.assertEqual(report_language_schema["validation"]["enum"], ["zh", "en", "ko"])
+        self.assertEqual(report_language_schema["validation"]["enum"], ["zh", "en", "ko", "pt"])
         self.assertEqual(report_language_schema["options"][1]["value"], "en")
         self.assertEqual(report_language_schema["options"][2]["value"], "ko")
 
@@ -3217,7 +3217,7 @@ class SystemConfigServiceTestCase(unittest.TestCase):
         market_review_schema = items["MARKET_REVIEW_REGION"]["schema"]
         self.assertEqual(
             market_review_schema["validation"]["allowed_values"],
-            ["cn", "hk", "us", "jp", "kr", "tw", "au", "both"],
+            ["cn", "hk", "us", "jp", "kr", "tw", "au", "br", "both"],
         )
         self.assertEqual(market_review_schema["validation"]["delimiter"], ",")
         self.assertEqual(

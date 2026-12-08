@@ -36,7 +36,7 @@ from src.schemas.cross_asset_context import CROSS_ASSET_GROUPS, CrossAssetItem
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_MARKETS = frozenset({"cn", "hk", "us", "jp", "kr", "tw", "au"})
+SUPPORTED_MARKETS = frozenset({"cn", "hk", "us", "jp", "kr", "tw", "au", "br"})
 
 # Stale thresholds in natural days, per contract (W1-plan):
 # - index/rates closing data: market trading day + 1 natural day
@@ -95,6 +95,11 @@ _YF_INDEX_SYMBOLS: Dict[str, Dict[str, Tuple[str, str]]] = {
         "AORD": ("^AORD", "All Ordinaries"),
         "SPX": ("^GSPC", "标普500"),
     },
+    "br": {
+        "BVSP": ("^BVSP", "Ibovespa"),
+        "SPX": ("^GSPC", "标普500"),
+        "IXIC": ("^IXIC", "纳斯达克指数"),
+    },
 }
 
 # Retained alias for CN index table compatibility.
@@ -127,6 +132,9 @@ _YF_FX_SYMBOLS: Dict[str, Dict[str, Tuple[str, str]]] = {
     },
     "au": {
         "AUDUSD": ("AUDUSD=X", "澳元兑美元"),
+    },
+    "br": {
+        "USDBRL": ("BRL=X", "美元兑雷亚尔"),
     },
 }
 

@@ -136,6 +136,34 @@ def _ui(lang: str) -> Dict[str, str]:
             "hold_tag": "Watch",
             "sell_tag": "Sell",
         }
+    if lang == "pt":
+        return {
+            "risk_alerts": "Alertas de Risco",
+            "battle_levels": "Níveis de Execução",
+            "position": "Posição e Disciplina",
+            "attribution": "Atribuição do Sinal",
+            "checklist": "Checklist",
+            "details_panel": "Ver detalhes (aprovados · técnica · finanças · notícias)",
+            "market_details_panel": "Ver comentário da sessão",
+            "leading": "Em alta ",
+            "lagging": "Em baixa ",
+            "open_web": "Abrir Painel Web",
+            "score": "Nota",
+            "pos_prefix": "Pos",
+            "bull": "Alta",
+            "bear": "Baixa",
+            "no_pos": "Sem posição",
+            "has_pos": "Posicionado",
+            "entry": "Entrada",
+            "risk_ctrl": "Risco",
+            "catalysts": "Catalisadores",
+            "financials": "Finanças e Proventos",
+            "boards": "Setores",
+            "sources": "Fontes",
+            "buy_tag": "Comprar",
+            "hold_tag": "Observar",
+            "sell_tag": "Vender",
+        }
     if lang == "ko":
         return {
             "risk_alerts": "리스크 경보",

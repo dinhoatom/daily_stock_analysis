@@ -43,6 +43,9 @@ _AGGRESSIVE_BUY_MARKERS_KO = (
 _NEGATION_HINTS_ZH = ("暂不", "不建议", "不应", "不宜", "不能", "无法", "不允许", "禁止", "避免", "不要", "别", "先不")
 _NEGATION_HINTS_EN = (" not ", "do not", "don't", "no ", "never", "avoid")
 _NEGATION_HINTS_KO = ("권하지 않", "하지 않", "하지 마", "불가", "금지", "피하", "보류", "않", "말")
+_CONSERVATIVE_TEXT_MARKERS_PT = ("alto risco", "aversão a risco", "observar", "cautela", "cauteloso", "conservador", "limite de posição")
+_AGGRESSIVE_BUY_MARKERS_PT = ("comprar agora", "compra forte", "compra agressiva", "perseguir", "aumentar agressivamente")
+_NEGATION_HINTS_PT = (" não ", "não ", "nao ", "evite", "nunca", "sem ")
 _NEGATION_LOOKBACK = 16
 _GUARDRAIL_SENTIMENT_SCORE = 52
 
@@ -56,6 +59,8 @@ def _negation_hints_for(language: str) -> tuple[str, ...]:
         return _NEGATION_HINTS_EN
     if language == "ko":
         return _NEGATION_HINTS_KO
+    if language == "pt":
+        return _NEGATION_HINTS_PT
     return _NEGATION_HINTS_ZH
 
 
@@ -140,6 +145,11 @@ def _softened_position_advice(language: str) -> dict[str, str]:
             "no_position": "Do not open a new position until market risk eases or confirmation appears.",
             "has_position": "Hold only a small position; do not increase exposure, and reduce if risk controls break.",
         }
+    if language == "pt":
+        return {
+            "no_position": "Não abra nova posição até o risco de mercado diminuir ou surgir confirmação.",
+            "has_position": "Mantenha apenas uma posição pequena; não aumente a exposição e reduza se o controle de risco for rompido.",
+        }
     if language == "ko":
         return {
             "no_position": "시장 위험이 완화되거나 확인 신호가 나오기 전까지 신규 진입하지 마세요.",
@@ -158,6 +168,12 @@ def _softened_position_strategy(language: str) -> dict[str, str]:
             "suggested_position": "Small/defensive position",
             "entry_plan": position_advice["no_position"],
             "risk_control": "Do not increase exposure before market risk eases; control drawdown strictly.",
+        }
+    if language == "pt":
+        return {
+            "suggested_position": "Posição pequena/defensiva",
+            "entry_plan": position_advice["no_position"],
+            "risk_control": "Não aumente a exposição antes de o risco de mercado diminuir; controle o drawdown com rigor.",
         }
     if language == "ko":
         return {
@@ -178,6 +194,8 @@ def _append_softening_limitation(phase_decision: dict[str, Any], *, language: st
         limitations = []
     if language == "en":
         limitation = "Daily market context is conservative/high risk; aggressive buy advice was softened."
+    elif language == "pt":
+        limitation = "O contexto de mercado é conservador/de alto risco; a recomendação de compra agressiva foi suavizada."
     elif language == "ko":
         limitation = "대시장 환경이 보수적/고위험이라 공격적 매수 권고를 완화했습니다."
     else:
@@ -188,11 +206,13 @@ def _append_softening_limitation(phase_decision: dict[str, Any], *, language: st
     reason = str(phase_decision.get("confidence_reason") or "").strip()
     if language == "en":
         reason_note = "Market context requires conservative sizing."
+    elif language == "pt":
+        reason_note = "O contexto de mercado exige posições conservadoras."
     elif language == "ko":
         reason_note = "시장 환경상 보수적인 비중 관리가 필요합니다."
     else:
         reason_note = "大盘环境要求降低进攻性并控制仓位。"
-    separator = "; " if language == "en" else "；"
+    separator = "; " if language in ("en", "pt") else "；"
     phase_decision["confidence_reason"] = (
         f"{reason}{separator}{reason_note}" if reason else reason_note
     )
@@ -212,6 +232,7 @@ def _is_conservative_context(context: Any) -> bool:
         any(marker in summary for marker in _CONSERVATIVE_TEXT_MARKERS_ZH)
         or any(marker in summary for marker in _CONSERVATIVE_TEXT_MARKERS_KO)
         or any(marker in lowered for marker in _CONSERVATIVE_TEXT_MARKERS_EN)
+        or any(marker in lowered for marker in _CONSERVATIVE_TEXT_MARKERS_PT)
     )
 
 
@@ -234,6 +255,8 @@ def _buy_markers(language: str) -> tuple[str, ...]:
         return _AGGRESSIVE_BUY_MARKERS_EN
     if language == "ko":
         return _AGGRESSIVE_BUY_MARKERS_KO
+    if language == "pt":
+        return _AGGRESSIVE_BUY_MARKERS_PT
     return _AGGRESSIVE_BUY_MARKERS_ZH
 
 

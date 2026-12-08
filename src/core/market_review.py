@@ -54,6 +54,7 @@ _MARKET_REVIEW_MARKETS = (
     ('kr', 'kr_title', '韩股'),
     ('tw', 'tw_title', '台股'),
     ('au', 'au_title', '澳股'),
+    ('br', 'br_title', '巴西股'),
 )
 _MARKET_REVIEW_REGION_ORDER = MARKET_REVIEW_REGION_ORDER
 
@@ -363,7 +364,22 @@ def _get_market_review_text(language: str) -> dict[str, str]:
             "kr_title": "# Korea Market Recap",
             "tw_title": "# Taiwan Market Recap",
             "au_title": "# Australian ASX Market Recap",
+            "br_title": "# Brazil B3 Market Recap",
             "separator": "> Next market recap follows",
+        }
+    if normalized == "pt":
+        return {
+            "root_title": "# 🎯 Resumo do Mercado",
+            "push_title": "🎯 Resumo do Mercado",
+            "cn_title": "# Resumo do Mercado de Ações A (China)",
+            "us_title": "# Resumo do Mercado Americano",
+            "hk_title": "# Resumo do Mercado de Hong Kong",
+            "jp_title": "# Resumo do Mercado Japonês",
+            "kr_title": "# Resumo do Mercado Coreano",
+            "tw_title": "# Resumo do Mercado de Taiwan",
+            "au_title": "# Resumo do Mercado Australiano (ASX)",
+            "br_title": "# Resumo do Mercado Brasileiro (B3)",
+            "separator": "> A seguir, o resumo do próximo mercado",
         }
     if normalized == "ko":
         return {
@@ -376,6 +392,7 @@ def _get_market_review_text(language: str) -> dict[str, str]:
             "kr_title": "# 한국 시황 리뷰",
             "tw_title": "# 대만 시황 리뷰",
             "au_title": "# 호주 ASX 시황 리뷰",
+            "br_title": "# 브라질 B3 시황 리뷰",
             "separator": "> 다음 시장 시황 리뷰",
         }
     return {
@@ -388,6 +405,7 @@ def _get_market_review_text(language: str) -> dict[str, str]:
         "kr_title": "# 韩股大盘复盘",
         "tw_title": "# 台股大盘复盘",
         "au_title": "# 澳股 ASX 大盘复盘",
+        "br_title": "# 巴西 B3 大盘复盘",
         "separator": "> 以下为下一市场大盘复盘",
     }
 
@@ -1280,6 +1298,10 @@ def _persist_market_review_history(
             stock_name = "Market Review"
             operation_advice = "View review"
             trend_prediction = "Market review"
+        elif report_language == "pt":
+            stock_name = "Resumo do Mercado"
+            operation_advice = "Ver resumo"
+            trend_prediction = "Resumo do mercado"
         elif report_language == "ko":
             stock_name = "시황 리뷰"
             operation_advice = "리뷰 보기"
@@ -1394,6 +1416,7 @@ def _build_market_review_context_overview(
     label = (
         "Market review" if report_language == "en"
         else "시황 리뷰" if report_language == "ko"
+        else "Resumo do mercado" if report_language == "pt"
         else "大盘复盘"
     )
     return {
@@ -1434,6 +1457,8 @@ def _summarize_market_review(review_report: str, report_language: str) -> str:
             return text[:200]
     if report_language == "en":
         return "Market review report generated."
+    if report_language == "pt":
+        return "Relatório de resumo do mercado gerado."
     if report_language == "ko":
         return "시황 리뷰 리포트가 생성되었습니다."
     return "大盘复盘报告已生成。"

@@ -1433,6 +1433,13 @@ class HistoryService:
                 return en
             if report_language == "ko":
                 return ko
+            if report_language == "pt":
+                return {
+            "Analysis Date": "Data da Análise", "Report Time": "Horário do Relatório",
+            "Rationale": "Justificativa", "Risk Warning": "Alerta de Risco",
+            "Technicals": "Análise Técnica", "Moving Averages": "Médias Móveis",
+            "Volume": "Volume", "News Flow": "Notícias",
+        }.get(en, en)
             return zh
 
         analysis_date_label = _label("Analysis Date", "分析日期", "분석일")

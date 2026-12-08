@@ -81,7 +81,7 @@ class AnalyzeRequest(BaseModel):
         True,
         description="是否发送推送通知（Telegram/企业微信等）"
     )
-    report_language: Optional[Literal["zh", "en", "ko"]] = Field(
+    report_language: Optional[Literal["zh", "en", "ko", "pt"]] = Field(
         None,
         validation_alias=AliasChoices("report_language", "reportLanguage"),
         description="本次分析报告输出语言；未传时使用全局 REPORT_LANGUAGE",
@@ -121,7 +121,7 @@ class MarketReviewRequest(BaseModel):
             "也接受 notify 作为请求体别名（与个股 analyze 字段名对齐）"
         ),
     )
-    report_language: Optional[Literal["zh", "en", "ko"]] = Field(
+    report_language: Optional[Literal["zh", "en", "ko", "pt"]] = Field(
         None,
         validation_alias=AliasChoices("report_language", "reportLanguage"),
         description="本次大盘复盘报告输出语言；未传时使用全局 REPORT_LANGUAGE",

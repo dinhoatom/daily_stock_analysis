@@ -34,13 +34,13 @@ PROJECT_DISPLAY_NAME = "股票智能分析系统"
 DEFAULT_XIAOHONGSHU_QR_PATH = "src/assets/share_image/xiaohongshu_qr.jpg"
 DEFAULT_XIAOHONGSHU_HANDLE = "@霸天土小豆"
 _MARKET_RE = re.compile(
-    r"(?:大盘复盘|市场复盘|market\s+(?:review|recap)|시황\s*리뷰)", re.IGNORECASE
+    r"(?:大盘复盘|市场复盘|market\s+(?:review|recap)|시황\s*리뷰|resumo\s+do\s+mercado)", re.IGNORECASE
 )
 _MARKET_SCOPE_RE = re.compile(
-    r"(?:A股|港股|美股|日股|韩股|台股|澳股|中国\s*A주|미국|홍콩|일본|한국|대만|호주|\b(?:cn|hk|us|jp|kr|tw|au|asx)\b|a[-\s]?share|hong\s+kong|japan|korea|taiwan|australian?|u\.?s\.?)",
+    r"(?:A股|港股|美股|日股|韩股|台股|澳股|巴西股|中国\s*A주|미국|홍콩|일본|한국|대만|호주|\b(?:cn|hk|us|jp|kr|tw|au|asx|br|b3)\b|a[-\s]?share|hong\s+kong|japan|korea|taiwan|australian?|brazil(?:ian)?|u\.?s\.?)",
     re.IGNORECASE,
 )
-_DASHBOARD_RE = re.compile(r"(?:决策仪表盘|decision\s+dashboard)", re.IGNORECASE)
+_DASHBOARD_RE = re.compile(r"(?:决策仪表盘|decision\s+dashboard|painel\s+de\s+decis[ãa]o)", re.IGNORECASE)
 _HEADING_RE = re.compile(r"^(#{1,4})\s+(.+?)\s*$", re.MULTILINE)
 _QUOTE_RE = re.compile(r"^\s*>\s+(.+?)\s*$", re.MULTILINE)
 _DATE_RE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})(?:[ T]\d{2}:\d{2}(?::\d{2})?)?\b")
@@ -110,6 +110,23 @@ _POSTER_TEXT = {
         "disclaimer": "AI 생성 연구 자료이며 투자 조언이 아닙니다. 투자에는 위험이 따릅니다.",
         "source": "데이터 소스",
     },
+    "pt": {
+        "brand": "Análise de Ações com IA", "stock_subtitle": "Cartão de decisão · tese, níveis e riscos",
+        "market_subtitle": "Resumo de fechamento: índices, amplitude, temas e riscos", "multi_title": "Resumo Multimercado",
+        "multi_subtitle": "Índices, temas e limites de risco por mercado", "dashboard_subtitle": "Resumo de Decisão de Várias Ações",
+        "score": "Nota", "confidence": "Confiança", "trend": "Tendência", "core": "Conclusão Principal",
+        "snapshot": "Panorama", "execution": "Plano de Execução", "technical": "Referência Técnica",
+        "next_watch": "Próximo Ponto de Atenção", "positive_catalysts": "Catalisadores Positivos", "risk_alerts": "Alertas de Risco",
+        "catalysts_risks": "Catalisadores e Riscos", "no_position": "Sem Posição", "holding": "Posicionado",
+        "position": "Posição", "entry": "Entrada", "risk_control": "Controle de Risco", "position_advice": "Recomendação de Posição",
+        "market_signal": "Sinal de Mercado", "today_conclusion": "Conclusão", "breadth": "Amplitude do Mercado",
+        "dimensions": "Detalhamento do Sinal", "leaders": "Setores em Alta", "laggards": "Setores em Baixa",
+        "focus_tag": "Observar", "avoid_tag": "Evitar", "focus": "Principais Ativos a Observar", "funds": "Fluxo de Capital",
+        "strategy": "Plano para o Próximo Pregão", "risks": "Alertas de Risco", "tagline": "Pesquisa de ações mais simples e eficiente",
+        "open_source": "Código Aberto · GitHub", "xiaohongshu": "Xiaohongshu",
+        "disclaimer": "Gerado por IA apenas para pesquisa; não é recomendação de investimento. Investir envolve riscos.",
+        "source": "Fonte",
+    },
 }
 _POSTER_LABELS = {
     "en": {
@@ -129,6 +146,15 @@ _POSTER_LABELS = {
         "行动窗口": "행동 구간", "下次检查": "다음 점검", "上涨": "상승", "下跌": "하락",
         "涨停": "상한가", "跌停": "하한가", "成交额": "거래대금", "赚钱效应": "시장 폭 점수",
         "指数强度": "지수 강도", "涨停结构": "상한가 구조",
+    },
+    "pt": {
+        "当前/收盘": "Atual/Fech.", "现价": "Atual", "涨跌幅": "Variação %", "涨跌": "Variação",
+        "量比": "Volume Relativo", "换手率": "Giro", "换手": "Giro", "理想买入": "Entrada Ideal",
+        "确认买入": "Entrada Confirmada", "止损": "Stop Loss", "目标": "Alvo", "均线": "Médias Móveis",
+        "量能": "Volume", "趋势分": "Nota de Tendência", "MA5乖离": "Desvio MM5", "支撑": "Suporte", "压力": "Resistência",
+        "行动窗口": "Janela de Ação", "下次检查": "Próxima Verificação", "上涨": "Em Alta", "下跌": "Em Baixa",
+        "涨停": "Limite de Alta", "跌停": "Limite de Baixa", "成交额": "Volume Financeiro", "赚钱效应": "Nota de Amplitude",
+        "指数强度": "Força do Índice", "涨停结构": "Estrutura de Limites",
     },
 }
 _MARKET_LABEL_PATTERNS = (
@@ -156,6 +182,7 @@ _MARKET_LABEL_PATTERNS = (
     ("日股", re.compile(r"(?:日\s*股|japan|일본)", re.IGNORECASE)),
     ("韩股", re.compile(r"(?:韩\s*股|korea|한국)", re.IGNORECASE)),
     ("台股", re.compile(r"(?:台\s*股|臺\s*股|taiwan|대만)", re.IGNORECASE)),
+    ("巴西股", re.compile(r"(?:巴西\s*股|巴西|brazil|\bb3\b|ibovespa|브라질)", re.IGNORECASE)),
     ("澳股", re.compile(r"(?:澳\s*股|澳大利亚|澳洲|australia|\basx\b|호주)", re.IGNORECASE)),
 )
 
@@ -356,10 +383,18 @@ def _poster_language(
             return "en"
         if normalized.startswith("ko"):
             return "ko"
+        if normalized.startswith("pt"):
+            return "pt"
         if normalized.startswith("zh"):
             return "zh"
     if re.search(r"[\uac00-\ud7af]", markdown_text or ""):
         return "ko"
+    if re.search(
+        r"(?:painel de decisão|conclusão principal|panorama de mercado|níveis de ação|resumo do mercado)",
+        markdown_text or "",
+        re.IGNORECASE,
+    ):
+        return "pt"
     if re.search(
         r"(?:core conclusion|market snapshot|action levels|market (?:review|recap)|major indices)",
         markdown_text or "",
@@ -376,7 +411,7 @@ def _poster_text(language: str, key: str) -> str:
 def _poster_html_language(language: str) -> str:
     """Map the supported report language, not the market region, to HTML lang."""
 
-    return {"zh": "zh-CN", "en": "en", "ko": "ko"}.get(language, "zh-CN")
+    return {"zh": "zh-CN", "en": "en", "ko": "ko", "pt": "pt-BR"}.get(language, "zh-CN")
 
 
 def _poster_label(language: str, label: str) -> str:
@@ -387,6 +422,8 @@ def _poster_label(language: str, label: str) -> str:
         return label.replace("观察 ", "Watch ", 1)
     if language == "ko" and label.startswith("观察 "):
         return label.replace("观察 ", "관찰 ", 1)
+    if language == "pt" and label.startswith("观察 "):
+        return label.replace("观察 ", "Observar ", 1)
     return label
 
 
@@ -877,6 +914,7 @@ def _market_label_for_region(region: str) -> str:
         "kr": "韩股",
         "tw": "台股",
         "au": "澳股",
+        "br": "巴西股",
     }.get((region or "").strip().lower(), "")
 
 
@@ -1280,7 +1318,7 @@ def _stock_data_from_payload(
 def _market_title(markdown_text: str) -> str:
     first_title = next((title for title, _body, _level in _extract_sections(markdown_text)), "")
     language = _poster_language(markdown_text)
-    if language in {"en", "ko"} and _is_market_review_title(first_title):
+    if language in {"en", "ko", "pt"} and _is_market_review_title(first_title):
         return first_title
     market = _market_label(first_title)
     if market:
@@ -1973,6 +2011,7 @@ def _market_region_for_segment(segment: MarketSegment) -> str:
         "韩股": "kr",
         "台股": "tw",
         "澳股": "au",
+        "巴西股": "br",
     }.get(label, "")
 
 
@@ -1985,7 +2024,7 @@ def _multi_market_body(
     markets = structured_payload.get("markets") if isinstance(structured_payload, Mapping) else None
     market_payloads = markets if isinstance(markets, Mapping) else {}
     unused_regions = [
-        region for region in ("cn", "hk", "us", "jp", "kr", "tw", "au")
+        region for region in ("cn", "hk", "us", "jp", "kr", "tw", "au", "br")
         if isinstance(market_payloads.get(region), Mapping)
     ]
     for segment in segments:

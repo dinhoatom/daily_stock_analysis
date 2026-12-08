@@ -155,6 +155,10 @@ def normalize_stock_code(stock_code: str) -> str:
             if not is_suffix_market_symbol(code, "au"):
                 raise ValueError(f"Invalid ASX Yahoo symbol: {code!r}")
             return code.upper()
+        if suffix.upper() == 'SA':
+            if not is_suffix_market_symbol(code, "br"):
+                raise ValueError(f"Invalid B3 Yahoo symbol: {code!r}")
+            return code.upper()
         if suffix.upper() == 'T' and base.isdigit() and len(base) in (4, 5):
             return f"{base}.{suffix.upper()}"
         if suffix.upper() in ('KS', 'KQ') and base.isdigit() and len(base) == 6:
@@ -262,9 +266,11 @@ def _is_meaningful_chip_distribution(chip: Any) -> bool:
 
 
 def _market_tag(code: str) -> str:
-    """返回市场标签: cn/us/hk/jp/kr/tw."""
+    """返回市场标签: cn/us/hk/jp/kr/tw/au/br."""
     if is_suffix_market_symbol(code, "au"):
         return "au"
+    if is_suffix_market_symbol(code, "br"):
+        return "br"
     if _is_us_market(code):
         return "us"
     if _is_hk_market(code):
@@ -673,7 +679,7 @@ class DataFetcherManager:
         "MiaoxiangFetcher": set(),
         "PytdxFetcher": {"cn"},
         "BaostockFetcher": {"cn"},
-        "YfinanceFetcher": {"cn", "hk", "us", "jp", "kr", "tw", "au"},
+        "YfinanceFetcher": {"cn", "hk", "us", "jp", "kr", "tw", "au", "br"},
         "LongbridgeFetcher": {"hk", "us"},
         "FutuFetcher": {"hk", "cn", "us"},
         "FinnhubFetcher": {"us"},
@@ -849,7 +855,7 @@ class DataFetcherManager:
         skipped: List[str] = []
         for fetcher in fetchers:
             supported = cls._DAILY_MARKET_FETCHER_SUPPORT.get(fetcher.name)
-            if (market == "au" and supported is None) or (supported is not None and market not in supported):
+            if (market in {"au", "br"} and supported is None) or (supported is not None and market not in supported):
                 skipped.append(fetcher.name)
             else:
                 kept.append(fetcher)
@@ -2638,8 +2644,9 @@ class DataFetcherManager:
         is_tw = (not is_us) and (not is_hk) and _is_tw_market(stock_code)
 
         is_au = is_suffix_market_symbol(stock_code, "au")
-        if is_jp or is_kr or is_tw or is_au:
-            market_label = "AU" if is_au else "JP" if is_jp else "KR" if is_kr else "TW"
+        is_br = is_suffix_market_symbol(stock_code, "br")
+        if is_jp or is_kr or is_tw or is_au or is_br:
+            market_label = "AU" if is_au else "BR" if is_br else "JP" if is_jp else "KR" if is_kr else "TW"
             quote = self._try_fetcher_quote(stock_code, "YfinanceFetcher", **target_kwargs)
             if quote is not None:
                 logger.info(f"[realtime quote] {market_label} {stock_code} fetched (source: YfinanceFetcher)")
@@ -3200,7 +3207,7 @@ class DataFetcherManager:
 
         # Current chip-distribution providers are CN-only. Never submit an
         # Australian symbol to a provider that may strip or misread its suffix.
-        if is_suffix_market_symbol(stock_code, "au"):
+        if is_suffix_market_symbol(stock_code, "au") or is_suffix_market_symbol(stock_code, "br"):
             return None
 
         from .realtime_types import get_chip_circuit_breaker
@@ -3373,7 +3380,7 @@ class DataFetcherManager:
             elif market != "cn":
                 supported_markets = self._DAILY_MARKET_FETCHER_SUPPORT.get(fetcher.name)
                 # ASX names come only from fetchers that declare AU support.
-                if (market == "au" and supported_markets is None) or (
+                if (market in {"au", "br"} and supported_markets is None) or (
                     supported_markets is not None and market not in supported_markets
                 ):
                     continue
@@ -3591,7 +3598,7 @@ class DataFetcherManager:
                     logger.warning(f"[TickFlowFetcher] failed to fetch index quotes: {e}")
 
         for fetcher in self._fetchers:
-            if region == "au" and fetcher.name != "YfinanceFetcher":
+            if region in {"au", "br"} and fetcher.name != "YfinanceFetcher":
                 continue
             if region == "cn" and fetcher.name == "TickFlowFetcher":
                 continue
@@ -4607,7 +4614,7 @@ class DataFetcherManager:
         stock_code = normalize_stock_code(stock_code)
         market = _market_tag(stock_code)
         is_etf = _is_etf_code(stock_code)
-        if market in {"us", "hk", "jp", "kr", "tw", "au"}:
+        if market in {"us", "hk", "jp", "kr", "tw", "au", "br"}:
             return self._build_offshore_fundamental_context(
                 stock_code,
                 market=market,

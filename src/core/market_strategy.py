@@ -270,10 +270,24 @@ AU_BLUEPRINT = MarketStrategyBlueprint(
 )
 
 
+BR_BLUEPRINT = MarketStrategyBlueprint(
+    region="br", title="Brazilian B3 index and news review",
+    positioning="Use Brazilian B3 evidence, BRL and America/Sao_Paulo session dates, not US or China market rules.",
+    principles=["Use only supplied, dated Ibovespa data and verified news.",
+                "Disclose missing news, market breadth, foreign flows and sector rankings; never invent them.",
+                "Distinguish ETFs, FIIs and BDRs from operating companies."],
+    dimensions=[StrategyDimension(name="B3 market evidence", objective="Assess index direction and evidence quality.",
+                    checkpoints=["Ibovespa coverage", "Selic, IPCA, USD/BRL and commodity exposure only when evidence is supplied"])],
+    action_framework=["Do not infer a buy, hold or sell signal from unavailable data."],
+)
+
+
 def get_market_strategy_blueprint(region: str) -> MarketStrategyBlueprint:
     """Return strategy blueprint by market region."""
     if region == "au":
         return AU_BLUEPRINT
+    if region == "br":
+        return BR_BLUEPRINT
     if region == "us":
         return US_BLUEPRINT
     if region == "hk":

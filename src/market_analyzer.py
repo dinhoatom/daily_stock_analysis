@@ -46,11 +46,12 @@ logger = logging.getLogger(__name__)
 
 _LEGACY_ANALYZER_BACKEND_ID = "legacy_analyzer"
 
-_DATA_LIMITS_TITLES = {"zh": "数据边界", "en": "Data Limits", "ko": "데이터 한계"}
+_DATA_LIMITS_TITLES = {"zh": "数据边界", "en": "Data Limits", "ko": "데이터 한계", "pt": "Limitações dos Dados"}
 _MARKET_STATS_UNAVAILABLE = {
     "zh": "行情源未返回本次市场统计，涨跌家数、涨跌停家数和两市成交额暂无数据。",
     "en": "Quote providers returned no market statistics. Advance/decline counts, limit-up/down counts, and aggregate turnover are unavailable.",
     "ko": "시세 제공처에서 시장 통계를 받지 못했습니다. 상승·하락 종목 수, 상한가·하한가 종목 수 및 전체 거래대금은 확인할 수 없습니다.",
+    "pt": "As fontes de cotação não retornaram estatísticas de mercado. Número de altas/baixas, ativos no limite e volume financeiro total estão indisponíveis.",
 }
 
 _ENGLISH_SECTION_PATTERNS = {
@@ -285,7 +286,7 @@ class MarketAnalyzer:
         self.search_service = search_service
         self.analyzer = analyzer
         self.data_manager = DataFetcherManager()
-        self.region = region if region in ("cn", "us", "hk", "jp", "kr", "tw", "au") else "cn"
+        self.region = region if region in ("cn", "us", "hk", "jp", "kr", "tw", "au", "br") else "cn"
         self.profile: MarketProfile = get_profile(self.region)
         self.strategy = get_market_strategy_blueprint(self.region)
 
@@ -417,7 +418,7 @@ class MarketAnalyzer:
         return normalized_fallback_model or backend
 
     def _get_output_language(self) -> str:
-        """Return the truthful report language (zh/en/ko) for payload and directives."""
+        """Return the truthful report language (zh/en/ko/pt) for payload and directives."""
         return normalize_report_language(
             getattr(getattr(self, "config", None), "report_language", "zh")
         )
@@ -426,7 +427,7 @@ class MarketAnalyzer:
         # Structural/template language. Korean reuses the English scaffolding;
         # the Korean output directive is applied in the prompt builder.
         language = self._get_output_language()
-        return "en" if language == "ko" else language
+        return "en" if language in ("ko", "pt") else language
 
     def _get_template_review_language(self) -> str:
         return self._get_review_language()
@@ -435,6 +436,8 @@ class MarketAnalyzer:
         review_language = review_language or self._get_review_language()
         if self.region == "au":
             return "Australian ASX market" if review_language == "en" else "澳大利亚 ASX 市场"
+        if self.region == "br":
+            return "Brazilian B3 market" if review_language == "en" else "巴西 B3 市场"
         if self.region == "us":
             return "US market" if review_language == "en" else "美股市场"
         if self.region == "hk":
@@ -453,6 +456,8 @@ class MarketAnalyzer:
         """Return the turnover unit label for the current market/language."""
         if self.region == "au":
             return "AUD bn" if self._get_review_language() == "en" else "十亿澳元"
+        if self.region == "br":
+            return "BRL bn" if self._get_review_language() == "en" else "十亿雷亚尔"
         if self.region == "us":
             return "USD bn" if self._get_review_language() == "en" else "十亿美元"
         if self.region == "hk":
@@ -469,7 +474,7 @@ class MarketAnalyzer:
         """Format raw turnover according to market-specific units."""
         if amount_raw == 0.0:
             return "N/A"
-        if self.region in ("us", "hk", "jp", "kr", "tw", "au"):
+        if self.region in ("us", "hk", "jp", "kr", "tw", "au", "br"):
             return f"{amount_raw / 1e9:.2f}"
         if amount_raw > 1e6:
             return f"{amount_raw / 1e8:.0f}"
@@ -492,11 +497,14 @@ class MarketAnalyzer:
                 "kr": "Korea Market Recap",
                 "tw": "Taiwan Market Recap",
                 "au": "Australian ASX Market Recap",
+                "br": "Brazil B3 Market Recap",
             }
             market_name = market_names.get(self.region, "A-share Market Recap")
             return f"## {date} {market_name}"
         if self.region == "au":
             return f"## {date} 澳股 ASX 大盘复盘"
+        if self.region == "br":
+            return f"## {date} 巴西 B3 大盘复盘"
         if self.region == "tw":
             return f"## {date} 台股大盘复盘"
         return f"## {date} 大盘复盘"
@@ -505,6 +513,8 @@ class MarketAnalyzer:
         if self._get_review_language() == "en":
             if self.region == "au":
                 return "Analyze S&P/ASX 200 and All Ordinaries with dated Sydney-session evidence; disclose missing data."
+            if self.region == "br":
+                return "Analyze the Ibovespa with dated Brasilia-session evidence; disclose missing data."
             if self.region == "us":
                 return "Analyze the key moves in the S&P 500, Nasdaq, Dow, and other major indices."
             if self.region == "hk":
@@ -774,7 +784,7 @@ Focus on index trend, liquidity, and sector rotation to shape the next-session t
         Returns:
             MarketOverview: 市场概览数据对象
         """
-        now = get_market_now(self.region) if self.region in {"tw", "au"} else datetime.now()
+        now = get_market_now(self.region) if self.region in {"tw", "au", "br"} else datetime.now()
         today = now.strftime('%Y-%m-%d')
         overview = MarketOverview(date=today)
         
@@ -974,6 +984,7 @@ Focus on index trend, liquidity, and sector rotation to shape the next-session t
             "kr": "韩国股市" if review_language == "zh" else "Korea stock market",
             "tw": "台股市场" if review_language == "zh" else "Taiwan stock market",
             "au": "澳大利亚 ASX 市场" if review_language == "zh" else "Australian ASX stock market",
+            "br": "巴西 B3 股市" if review_language == "zh" else "Brazil B3 stock market Ibovespa",
         }
         
         try:
@@ -1210,7 +1221,7 @@ Focus on index trend, liquidity, and sector rotation to shape the next-session t
             return []
         available = {index.code for index in overview.indices}
         missing = [code for code in ("TWII", "TWOII") if code not in available]
-        suffix = {"zh": "行情缺失", "en": "data unavailable", "ko": "데이터 없음"}[self._get_output_language()]
+        suffix = {"zh": "行情缺失", "en": "data unavailable", "ko": "데이터 없음", "pt": "dados indisponíveis"}[self._get_output_language()]
         return [f"- {code}: {suffix}" for code in missing]
 
     def _with_tw_index_coverage(self, report: str, overview: MarketOverview) -> str:
@@ -2444,7 +2455,10 @@ Focus on index trend, liquidity, and sector rotation to shape the next-session t
         review_language = self._get_review_language()
         # Korean reuses the English structural template but the model is told to
         # write the entire shell, headings, guidance and conclusion in Korean.
-        shell_language_label = "Korean (한국어)" if self._get_output_language() == "ko" else "English"
+        shell_language_label = {
+            "ko": "Korean (한국어)",
+            "pt": "Brazilian Portuguese (português do Brasil)",
+        }.get(self._get_output_language(), "English")
 
         # 指数行情信息（简洁格式，不用emoji）
         # OR-COR-f4725a90：括号内附内部代码，供模型在附录 indices[].code 中原样回传。
@@ -2581,7 +2595,7 @@ Focus on specific themes when available. Use broad industries as context."""
         output_template_sections = self._build_output_template_sections(review_language)
         zh_market_scope_name = self._get_market_scope_name("zh")
         zh_report_title = f"{overview.date} 大盘复盘"
-        if self.region in ("jp", "kr", "tw", "au"):
+        if self.region in ("jp", "kr", "tw", "au", "br"):
             zh_report_title = f"{overview.date} {zh_market_scope_name}大盘复盘"
         workflow_hint = (
             "报告要像交易员盘后工作台：先给结论，再按数据表、主线、催化、计划展开"
@@ -2729,7 +2743,7 @@ Output the report content directly, no extra commentary.
                 market_mood = self._get_market_mood_text("mild_down", template_language)
             else:
                 market_mood = self._get_market_mood_text("strong_down", template_language)
-        elif self.region in {"tw", "au"}:
+        elif self.region in {"tw", "au", "br"}:
             market_mood = "insufficient index data" if template_language == "en" else "指数数据不足"
         else:
             market_mood = self._get_market_mood_text("range", template_language)
@@ -2764,6 +2778,7 @@ Output the report content directly, no extra commentary.
                 "kr": "Korea Market Recap",
                 "tw": "Taiwan Market Recap",
                 "au": "Australian ASX Market Recap",
+                "br": "Brazil B3 Market Recap",
             }
             market_name = market_names.get(self.region, "A-share Market Recap")
             report = f"""## {overview.date} {market_name}
@@ -2785,7 +2800,7 @@ Market conditions can change quickly. The data above is for reference only and d
 """
             return report
 
-        market_labels = {"cn": "A股", "us": "美股", "hk": "港股", "jp": "日股", "kr": "韩股", "tw": "台股", "au": "澳股"}
+        market_labels = {"cn": "A股", "us": "美股", "hk": "港股", "jp": "日股", "kr": "韩股", "tw": "台股", "au": "澳股", "br": "巴西股"}
         market_label = market_labels.get(self.region, "A股")
         dashboard_block = (
             self._build_stats_block(overview)

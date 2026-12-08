@@ -19,7 +19,7 @@ from src.formatters import extract_market_review_summary_lines
 
 logger = logging.getLogger(__name__)
 
-_HTML_LANG = {"zh": "zh-CN", "en": "en", "ko": "ko"}
+_HTML_LANG = {"zh": "zh-CN", "en": "en", "ko": "ko", "pt": "pt-BR"}
 
 _UI_TEXT: Dict[str, Dict[str, str]] = {
     "zh": {
@@ -95,6 +95,43 @@ _UI_TEXT: Dict[str, Dict[str, str]] = {
         "alert_pill": "Alerts",
         "generated_at": "Generated",
         "analysis_model": "Model",
+    },
+    "pt": {
+        "eyebrow_dashboard": "RESUMO DE DECISÃO",
+        "eyebrow_market": "RESUMO DO MERCADO",
+        "market_breadth": "Amplitude e Volume Financeiro",
+        "major_indices": "Principais Índices",
+        "leading_prefix": "Em alta ",
+        "lagging_prefix": "Em baixa ",
+        "market_summary": "Resumo da Sessão",
+        "overview_strip": "Visão da Carteira",
+        "score_label": "Nota",
+        "core_conclusion": "Tese Principal",
+        "time_sensitivity": "Prazo",
+        "risk_alerts": "Alertas de Risco",
+        "battle_levels": "Níveis de Execução",
+        "position_discipline": "Posição e Disciplina de Risco",
+        "suggested_position": "Posição",
+        "entry_plan": "Plano de Entrada",
+        "risk_control": "Controle de Risco",
+        "no_position": "Sem posição",
+        "has_position": "Posicionado",
+        "signal_attribution": "Atribuição do Sinal",
+        "strongest_bull": "Sinal de Alta Mais Forte",
+        "strongest_bear": "Sinal de Baixa Mais Forte",
+        "checklist": "Checklist",
+        "market_and_tech": "Panorama e Análise Técnica",
+        "intel_and_catalysts": "Catalisadores e Notícias",
+        "catalysts": "Catalisadores Positivos",
+        "financials": "Finanças e Proventos",
+        "related_boards": "Setores Relacionados",
+        "data_sources": "Fontes de Dados",
+        "buy_pill": "Comprar",
+        "hold_pill": "Observar",
+        "sell_pill": "Vender",
+        "alert_pill": "Alertas",
+        "generated_at": "Gerado em",
+        "analysis_model": "Modelo",
     },
     "ko": {
         "eyebrow_dashboard": "의사결정 리포트",

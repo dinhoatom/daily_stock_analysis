@@ -75,6 +75,34 @@ def _ui(lang: str) -> Dict[str, str]:
             "hold": "Watch",
             "sell": "Sell",
         }
+    if lang == "pt":
+        return {
+            "leading": "Em alta ",
+            "lagging": "Em baixa ",
+            "summary": "Resumo da Sessão",
+            "score": "Nota",
+            "core_thesis": "Tese Principal",
+            "horizon": "Prazo",
+            "risk_alerts": "Alertas de Risco",
+            "battle_levels": "Níveis de Execução",
+            "position": "Posição e Disciplina",
+            "entry": "Entrada",
+            "risk_ctrl": "Risco",
+            "no_pos": "Sem posição",
+            "has_pos": "Posicionado",
+            "checklist": "Checklist",
+            "attribution": "Atribuição do Sinal",
+            "bull": "Alta",
+            "bear": "Baixa",
+            "market_tech": "Mercado e Técnica",
+            "financials": "Finanças",
+            "catalysts": "Catalisadores",
+            "boards": "Setores",
+            "sources": "Fontes",
+            "buy": "Comprar",
+            "hold": "Observar",
+            "sell": "Vender",
+        }
     if lang == "ko":
         return {
             "leading": "강세 ",

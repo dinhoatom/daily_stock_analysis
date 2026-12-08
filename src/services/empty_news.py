@@ -41,11 +41,20 @@ _KO_ZERO_RESULTS = (
     "⚠️ 이번 분석에서 사용 가능한 뉴스 데이터를 가져오지 못해 "
     "아래 결론에는 뉴스 근거를 반영하지 않았습니다."
 )
+_PT_NOT_CONFIGURED = (
+    "⚠️ Nenhum canal de busca de notícias está configurado; "
+    "esta análise não considera evidências de notícias."
+)
+_PT_ZERO_RESULTS = (
+    "⚠️ Não foi possível obter notícias nesta execução; "
+    "as conclusões abaixo não consideram evidências de notícias."
+)
 
 _DISCLOSURES = {
     "zh": (_ZH_NOT_CONFIGURED, _ZH_ZERO_RESULTS),
     "en": (_EN_NOT_CONFIGURED, _EN_ZERO_RESULTS),
     "ko": (_KO_NOT_CONFIGURED, _KO_ZERO_RESULTS),
+    "pt": (_PT_NOT_CONFIGURED, _PT_ZERO_RESULTS),
 }
 
 if set(_DISCLOSURES) != set(SUPPORTED_REPORT_LANGUAGES):

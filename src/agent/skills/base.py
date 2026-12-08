@@ -552,4 +552,6 @@ def resolve_skill_instructions_for_language(
         return current_instructions
     if lang == "zh":
         return zh_rendered
-    return en_rendered if lang == "en" else ko_rendered
+    if lang in ("en", "pt"):
+        return en_rendered
+    return ko_rendered

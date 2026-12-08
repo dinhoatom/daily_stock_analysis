@@ -757,14 +757,16 @@ _BOARD_KIND_LABELS = {
     "zh": {"concept": "题材", "sector": "行业板块"},
     "en": {"concept": "Themes", "sector": "Sectors"},
     "ko": {"concept": "테마", "sector": "업종"},
+    "pt": {"concept": "Temas", "sector": "Setores"},
 }
 _BREADTH_LABELS = {
     "zh": ("上涨", "下跌", "平盘", "涨停", "跌停", "成交额"),
     "en": ("Advancers", "Decliners", "Unchanged", "Limit Up", "Limit Down", "Turnover"),
     "ko": ("상승", "하락", "보합", "상한가", "하한가", "거래대금"),
+    "pt": ("Altas", "Baixas", "Estáveis", "Limite de Alta", "Limite de Baixa", "Volume Financeiro"),
 }
-_REVIEW_TITLES = {"zh": "大盘复盘", "en": "Market Review", "ko": "시장 리뷰"}
-_AMOUNT_UNITS = {"zh": "亿", "en": " 100M CNY", "ko": "억"}
+_REVIEW_TITLES = {"zh": "大盘复盘", "en": "Market Review", "ko": "시장 리뷰", "pt": "Resumo do Mercado"}
+_AMOUNT_UNITS = {"zh": "亿", "en": " 100M CNY", "ko": "억", "pt": " bi CNY"}
 
 
 def _board_movers(rows: Any) -> Tuple[BoardMoverVM, ...]:

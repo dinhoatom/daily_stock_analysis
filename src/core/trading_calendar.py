@@ -5,7 +5,7 @@
 ===================================
 
 职责：
-1. 按市场（A股/港股/美股/日股/韩股/台股/澳股）判断当日是否为交易日
+1. 按市场（A股/港股/美股/日股/韩股/台股/澳股/巴西股）判断当日是否为交易日
 2. 按市场时区取“今日”日期，避免服务器 UTC 导致日期错误
 3. 支持 per-stock 过滤：只分析当日开市市场的股票
 4. 提供 regular-session 市场阶段推断基线，不改变现有分析入口行为
@@ -40,7 +40,7 @@ except ImportError:
 # Market -> exchange code (exchange-calendars)
 MARKET_EXCHANGE = {
     "cn": "XSHG", "hk": "XHKG", "us": "XNYS", "jp": "XTKS",
-    "kr": "XKRX", "tw": "XTAI", "au": "XASX",
+    "kr": "XKRX", "tw": "XTAI", "au": "XASX", "br": "BVMF",
 }
 
 # Market -> IANA timezone for "today"
@@ -52,6 +52,7 @@ MARKET_TIMEZONE = {
     "kr": "Asia/Seoul",
     "tw": "Asia/Taipei",
     "au": "Australia/Sydney",
+    "br": "America/Sao_Paulo",
 }
 
 # P0 market phase baseline (Issue #1386). This is an intentionally small
@@ -71,6 +72,9 @@ _CLOSING_AUCTION_WINDOW_MINUTES = {
     # XASX describes regular trading, not the later ASX closing auction.
     # Do not invent a pre-close auction window from another market's rules.
     "au": 0,
+    # B3 equities end the regular session with a ~5 min closing call that
+    # BVMF folds into its session close.
+    "br": 5,
 }
 
 # ASX's published cash-market CSPA ends at 16:11 Sydney time. XASX currently
@@ -142,7 +146,7 @@ def get_market_for_stock(code: str) -> Optional[str]:
     Infer market region for a stock code.
 
     Returns:
-        'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au' | None (unrecognized, fail-open)
+        'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au' | 'br' | None (unrecognized, fail-open)
     """
     if not code or not isinstance(code, str):
         return None
@@ -172,7 +176,7 @@ def is_market_open(market: str, check_date: date) -> bool:
     Fail-open: returns True if exchange-calendars unavailable or date out of range.
 
     Args:
-        market: 'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au'
+        market: 'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au' | 'br'
         check_date: Date to check
 
     Returns:
@@ -695,7 +699,7 @@ def compute_effective_region(
     Returns:
         None: caller uses config default (check disabled)
         '': all relevant markets closed, skip market review
-        'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au': effective subset for today
+        'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au' | 'br': effective subset for today
     """
     markets = tuple(MARKET_EXCHANGE)
     normalized = (config_region or "cn").strip().lower()

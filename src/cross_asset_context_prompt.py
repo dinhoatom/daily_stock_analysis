@@ -36,7 +36,7 @@ _MAX_ABS_NUMERIC = 1e15
 # fixed whitelist BEFORE interpolation, so nothing untrusted can appear
 # before the BEGIN_UNTRUSTED sentinel (mirrors the CrossAssetContext schema).
 _VALID_RISK_APPETITES = frozenset({"risk_on", "neutral", "risk_off", "unknown"})
-_VALID_PROMPT_MARKETS = frozenset({"cn", "hk", "us", "jp", "kr", "tw", "au"})
+_VALID_PROMPT_MARKETS = frozenset({"cn", "hk", "us", "jp", "kr", "tw", "au", "br"})
 _TRADE_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # Control characters (incl. \r\n\t and U+2028/U+2029) are collapsed so a
@@ -73,8 +73,8 @@ _RISK_APPETITE_LABELS_EN = {
     "unknown": "unknown (insufficient signal)",
 }
 
-_MARKET_LABELS_ZH = {"cn": "A股", "hk": "港股", "us": "美股", "jp": "日股", "kr": "韩股", "tw": "台股", "au": "澳股"}
-_MARKET_LABELS_EN = {"cn": "A-share", "hk": "HK", "us": "US", "jp": "Japan", "kr": "Korea", "tw": "Taiwan", "au": "Australia ASX"}
+_MARKET_LABELS_ZH = {"cn": "A股", "hk": "港股", "us": "美股", "jp": "日股", "kr": "韩股", "tw": "台股", "au": "澳股", "br": "巴西股"}
+_MARKET_LABELS_EN = {"cn": "A-share", "hk": "HK", "us": "US", "jp": "Japan", "kr": "Korea", "tw": "Taiwan", "au": "Australia ASX", "br": "Brazil B3"}
 
 
 def format_cross_asset_context_prompt_section(
@@ -106,7 +106,7 @@ def format_cross_asset_context_prompt_section(
         # all, matching the daily mirror's garbage-input -> "" behaviour.
         return ""
 
-    if language in ("en", "ko"):
+    if language in ("en", "ko", "pt"):
         return _render_en(payload, language, risk_appetite, market, trade_date, impact_summary, risk_tags)
     return _render_zh(payload, risk_appetite, market, trade_date, impact_summary, risk_tags)
 
